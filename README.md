@@ -1,41 +1,54 @@
 # BriefReady
 
-An evidence-backed client brief workspace. Paste a request, analyse it, select source quotes, edit the draft and checklist, and copy client questions.
+An evidence-backed client brief workspace for freelancers and project teams.
 
 ## Run locally
 
 Requires Node.js 20+ and npm.
 
 ```sh
-npm install
+npm ci
 npm run dev
+npm test
+npm run build
 ```
 
-Open http://localhost:3000. Run `npm test` for the deterministic engine tests and `npm run build` for a production build.
+Open http://localhost:3000.
 
-## Optional AI
+## Workflow
 
-Set `OPENAI_API_KEY` in `.env.local` to enable server-side GPT-4o-mini extraction. Without a key, or when the provider fails, the app uses deterministic rules. With masking enabled, detected email addresses and phone numbers are masked before the provider call. Other personal data may remain. Review text before submitting. No database is used.
+Paste a client request and analyse it. Review confirmed, unclear and missing decisions, select quotes to highlight their source, edit the draft and deliverables checklist, prioritise questions, and copy the results. Reality Check removes common greeting and signature lines. Voice input depends on browser support.
 
 ## Architecture
 
-1. Scan for vague terms.
-2. Extract structured items using the server-side model or local rules.
-3. Verify quoted substrings against the original request before showing them.
+Next.js 14 App Router and React serve the UI and /api/analyse route. Tailwind CSS and shadcn-style components support the interface. The engine scans vague terms, optionally extracts structured results using GPT-4o-mini, and verifies quotes against the original request. A deterministic fallback handles unavailable or invalid model responses. A request times out after eight seconds per attempt, with one retry.
 
-Quote matching establishes text provenance, and human review is needed to validate interpretation. Edited lines are marked as added by you and excluded from evidence coverage. The app is a draft workspace and does not persist edits across refreshes.
+Set OPENAI_API_KEY in .env.local or Vercel's server environment to enable the model. Without it the app uses rules. With masking enabled, detected email addresses and phone numbers are replaced before the provider call. Other personal information may remain. No database is used. AI and rule-based outputs require human review.
 
-## Deployment
+Quote matching proves text provenance, not correct interpretation. Edited lines are marked as added by the user and excluded from the evidence count. Draft edits last for the current page session.
 
-Import the repository into Vercel as a Next.js project. Optionally configure the API key as a server-side environment variable. Deploy a second project for a backup URL if required.
+## Tests
 
-## Testing and disclosures
+The automated suite covers quote verification, tentative wording, masking, cleanup and the supplied synthetic request formats. Run npm test.
 
-Automated tests cover quote verification, vague terms, masking, cleanup, and tentative wording. Team members should record actual deployed browser and mobile tests here when completed. No user-testing results have been claimed yet.
+### User testing
 
-Built with assistance from Codex. Review the competition's disclosure requirements and document actual team contributions and any reused material before submission.
+| Tester | Task | Observation | Fix |
+| --- | --- | --- | --- |
+| Pending team session | Test on an unfamiliar device | Record actual observation | Record actual fix |
+
+Record the real number of collected inquiries and external testers in the submission PDF after testing. No external feedback is claimed here.
 
 ## Roadmap
 
-Round 3 plans include a multi-stakeholder clarification wizard, scope comparison and change detection, and client-ready brief export.
+- Multi-Stakeholder Clarification Wizard — share role-specific questionnaires and track answers.
+- Scope Comparison & Change Detection — compare versions and flag scope changes.
+- Client-Ready Brief Export — export templates with sign-off checklists.
 
+## Disclosures
+
+Codex assisted with implementation and testing. Review all code and disclose any additional tools or reused material in the competition submission. Record each member's actual contributions and commit links.
+
+## Licence
+
+MIT.

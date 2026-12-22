@@ -2,6 +2,24 @@
   "name": "briefready",
   "version": "1.0.0",
   "private": true,
-  "scripts": {"dev":"next dev", "build":"next build", "start":"next start", "test":"node --test tests/*.test.mjs"},
-  "dependencies": {"next":"^14.2.35", "react":"^18.3.1", "react-dom":"^18.3.1"}
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.5.4",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "next": "^14.2.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^3.4.19"
+  }
 }
