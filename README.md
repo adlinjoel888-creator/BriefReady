@@ -53,3 +53,23 @@ Codex assisted with implementation and testing. Review all code and disclose any
 
 MIT.
 
+
+### Deployment acceptance checks
+
+Run `node scripts/check-deployment.mjs https://your-briefready-url` to check the four supplied examples, a synthetic bulleted request, a synthetic email, exact quote provenance, and invalid input. This script sends only its included synthetic examples.
+
+### Validation record
+
+| Check | Method | Observation |
+| --- | --- | --- |
+| Extraction and fallback | Node test suite | 24 tests passed, including simulated timeout, rate limit and malformed model output |
+| Production build | Next.js build | Passed |
+| Acceptance examples | Local production API | Six synthetic cases returned valid results with verbatim quotes; empty and oversized input returned 400 |
+| Mobile layout | Chrome and WebKit automation at 375px on previous release | No horizontal overflow observed |
+| Human team testing | Pending | Record actual tester, device, task, observation and fix after each session |
+
+The example email in the acceptance script is synthetic. No real inquiry collection or external tester count has been verified. Browser engine checks do not replace testing in Safari itself.
+
+### Provider setup
+
+To enable live extraction, an authorized owner can set `OPENAI_API_KEY` as a server-side environment variable in each Vercel project and redeploy. Never commit or share the key in chat. Provider calls may incur charges. Without a key, the app uses the deterministic fallback.
