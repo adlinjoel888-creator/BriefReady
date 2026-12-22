@@ -1,10 +1,15 @@
 # BriefReady
 
-An evidence-backed client brief workspace for freelancers and project teams.
+BriefReady turns a client request into an editable, evidence-backed draft brief. Open the example, analyse it, select quotes to highlight their source, and review the checklist and client questions.
+
+## Live links
+
+- [Primary](https://briefready-ten-bay.vercel.app)
+- [Backup](https://briefready-backup.vercel.app)
 
 ## Run locally
 
-Requires Node.js 20+ and npm.
+Use Node.js 20+ and npm.
 
 ```sh
 npm ci
@@ -13,63 +18,42 @@ npm test
 npm run build
 ```
 
-Open http://localhost:3000.
-
-## Workflow
-
-Paste a client request and analyse it. Review confirmed, unclear and missing decisions, select quotes to highlight their source, edit the draft and deliverables checklist, prioritise questions, and copy the results. Reality Check removes common greeting and signature lines. Voice input depends on browser support.
+Open http://localhost:3000. The first development or production build downloads the public SmolLM2 model files and checks their SHA-256 hashes. No API key or paid AI service is required. Vercel builds the model into the server function. Hosting remains subject to the platform's free-plan limits.
 
 ## Architecture
 
-Next.js 14 App Router and React serve the UI and /api/analyse route. Tailwind CSS and shadcn-style components support the interface. The engine scans vague terms, optionally extracts structured results using GPT-4o-mini, and verifies quotes against the original request. A deterministic fallback handles unavailable or invalid model responses. A request times out after eight seconds per attempt, with one retry.
+Next.js 14 App Router serves the React workspace and the /api/analyse route. Tailwind CSS and shadcn-style components support the interface. The engine scans vague wording, uses a local SmolLM2 model to classify eligible source clauses, and verifies every displayed quote against the original request. The server assembles the structured result, missing decisions and questions. The deterministic engine supplies a fallback if the local model fails or times out.
 
-Set OPENAI_API_KEY in .env.local or Vercel's server environment to enable the model. Without it the app uses rules. With masking enabled, detected email addresses and phone numbers are replaced before the provider call. Other personal information may remain. No database is used. AI and rule-based outputs require human review.
+This implementation uses a small open-weight model instead of the GPT-4o-mini or Gemini provider named in the prompt. Model classification is limited to explicit candidate clauses, and rules produce the missing decisions and questions. Review all output. The model is not a substitute for human judgement.
 
-Quote matching proves text provenance, not correct interpretation. Edited lines are marked as added by the user and excluded from the evidence count. Draft edits last for the current page session.
+## Privacy and security
 
-## Tests
+Request text goes to the BriefReady server for processing. It is never sent to an external AI provider, stored in a database or written to application logs. Detected emails and phone numbers are masked before local model classification when masking is enabled. Other personal information may remain. Public model files are downloaded at build time from Hugging Face. The download contains no client text. Avoid submitting sensitive information.
 
-The automated suite covers quote verification, tentative wording, masking, cleanup, exact constraints and the supplied synthetic request formats. Run npm test. Browser automation also checked five synthetic inputs and the 375px layout on both deployments using Chrome and WebKit. Firefox automation failed in the available environment. WebKit testing does not establish Safari compatibility.
+Quote matching establishes provenance and can still miss context. User-edited lines are marked as added by you and excluded from evidence coverage. Draft edits last for the current page session. All drafts require human review.
 
-### User testing
+## Testing
+
+Run `npm test` for extraction, masking, cleanup, quote verification, model-failure and fallback tests. Run `node scripts/check-deployment.mjs https://your-briefready-url` to check the supplied synthetic examples and invalid input.
 
 | Tester | Task | Observation | Fix |
 | --- | --- | --- | --- |
-| Pending team session | Test on an unfamiliar device | Record actual observation | Record actual fix |
+| Pending team session | Test on an unfamiliar device | Awaiting actual observation | Record actual fix |
 
-Record the real number of collected inquiries and external testers in the submission PDF after testing. No external feedback is claimed here.
+Record real inquiry and external tester counts after the team verifies them. No external feedback or real client inquiries are claimed here. Chrome and WebKit engine checks on the previous release covered the 375px layout. Firefox and Safari application testing remain pending. WebKit automation does not establish Safari compatibility.
 
 ## Roadmap
 
-- Multi-Stakeholder Clarification Wizard — share role-specific questionnaires and track answers.
+- Multi-Stakeholder Clarification Wizard — share role-specific questions and track answers.
 - Scope Comparison & Change Detection — compare versions and flag scope changes.
 - Client-Ready Brief Export — export templates with sign-off checklists.
 
+The three improvements named in Round 1 are delivered in Round 2. The Round 3 commitments below are the next tier of value.
+
 ## Disclosures
 
-Codex assisted with implementation and testing. Review all code and disclose any additional tools or reused material in the competition submission. Record each member's actual contributions and commit links.
+Codex assisted with implementation, testing and deployment. SmolLM2-135M-Instruct is by Hugging Face and distributed under Apache 2.0. The ONNX conversion is by ONNX Community. See https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct and https://huggingface.co/onnx-community/SmolLM2-135M-Instruct-ONNX. Review actual team contributions and any additional reused material before submission.
 
 ## Licence
 
-MIT.
-
-
-### Deployment acceptance checks
-
-Run `node scripts/check-deployment.mjs https://your-briefready-url` to check the four supplied examples, a synthetic bulleted request, a synthetic email, exact quote provenance, and invalid input. This script sends only its included synthetic examples.
-
-### Validation record
-
-| Check | Method | Observation |
-| --- | --- | --- |
-| Extraction and fallback | Node test suite | 24 tests passed, including simulated timeout, rate limit and malformed model output |
-| Production build | Next.js build | Passed |
-| Acceptance examples | Local production API | Six synthetic cases returned valid results with verbatim quotes; empty and oversized input returned 400 |
-| Mobile layout | Chrome and WebKit automation at 375px on previous release | No horizontal overflow observed |
-| Human team testing | Pending | Record actual tester, device, task, observation and fix after each session |
-
-The example email in the acceptance script is synthetic. No real inquiry collection or external tester count has been verified. Browser engine checks do not replace testing in Safari itself.
-
-### Provider setup
-
-To enable live extraction, an authorized owner can set `OPENAI_API_KEY` as a server-side environment variable in each Vercel project and redeploy. Never commit or share the key in chat. Provider calls may incur charges. Without a key, the app uses the deterministic fallback.
+Application source is MIT licensed. The downloaded model is subject to its own licence.

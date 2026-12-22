@@ -1,4 +1,4 @@
-import {analyseRequest} from '../../../lib/analyse.mjs';
+import {analyseLocal} from '../../../lib/local-model.mjs';
 export const dynamic='force-dynamic';
 export const maxDuration=30;
 export async function POST(req){
@@ -7,6 +7,6 @@ export async function POST(req){
  const original=body?.text;
  if(typeof original!=='string'||!original.trim()||original.length>10000)
   return Response.json({error:'Enter between 1 and 10,000 characters.'},{status:400});
- const result=await analyseRequest(original,{mask:body.mask!==false,apiKey:process.env.OPENAI_API_KEY});
+ const result=await analyseLocal(original,{mask:body.mask!==false});
  return Response.json(result);
 }

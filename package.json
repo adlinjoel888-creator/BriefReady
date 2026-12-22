@@ -3,12 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "model:prepare": "node scripts/prepare-model.mjs",
+    "predev": "node scripts/prepare-model.mjs",
+    "prebuild": "node scripts/prepare-model.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
     "@radix-ui/react-slot": "^1.5.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
