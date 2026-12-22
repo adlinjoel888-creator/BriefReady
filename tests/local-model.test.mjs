@@ -28,3 +28,8 @@ test('uncertain model candidates cannot be promoted',async()=>{
  const result=await analyseLocal('The system might support offline editing.',{generate:async()=>[{generated_text:' C'}]});
  assert.deepEqual(result.confirmed,[]);
 });
+test('model classification preserves individual confirmed evidence',async()=>{
+ const input='Please include a 5-page marketing website and a contact form. The budget is $5000.';
+ const result=await analyseLocal(input,{generate:async()=>[{generated_text:' requirement'}]});
+ for(const item of fallback(input).confirmed)assert.ok(result.confirmed.some(x=>x.quote===item.quote));
+});
