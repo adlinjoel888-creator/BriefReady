@@ -29,7 +29,7 @@ Quote matching proves text provenance, not correct interpretation. Edited lines 
 
 ## Tests
 
-The automated suite covers quote verification, tentative wording, masking, cleanup and the supplied synthetic request formats. Run npm test.
+The automated suite covers quote verification, tentative wording, masking, cleanup, exact constraints and the supplied synthetic request formats. Run npm test. Browser automation also checked five synthetic inputs and the 375px layout on both deployments using Chrome and WebKit. Firefox automation failed in the available environment. WebKit testing does not establish Safari compatibility.
 
 ### User testing
 
@@ -52,3 +52,4 @@ Codex assisted with implementation and testing. Review all code and disclose any
 ## Licence
 
 MIT.
+
