@@ -5,6 +5,11 @@ import {Readable} from 'node:stream';
 import {pipeline} from 'node:stream/promises';
 import path from 'node:path';
 
+if(process.env.BRIEFREADY_STATIC_BUILD==='1'){
+ console.log('Skipping server model preparation for the browser-only GitHub Pages build.');
+ process.exit(0);
+}
+
 // Public, checksum-pinned model files. No request text is sent to the host.
 const repo='onnx-community/SmolLM2-135M-Instruct-ONNX';
 const files={
