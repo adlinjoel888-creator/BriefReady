@@ -4,12 +4,15 @@ BriefReady turns a client request into an editable, evidence-backed draft brief.
 
 ## Live links
 
+- [Browser-only demo (verified)](https://adlinjoel888-creator.github.io/BriefReady/)
 - [Primary](https://briefready-ten-bay.vercel.app)
 - [Backup](https://briefready-backup.vercel.app)
 
-## GitHub Pages fallback
+The browser-only demo runs deterministic analysis in your browser and does not send request text to a server. The server-side local model is available only in the Next.js deployment.
 
-The `Publish browser-only BriefReady preview` workflow can publish a static copy at `https://adlinjoel888-creator.github.io/BriefReady/`. Enable GitHub Pages with the GitHub Actions source, then run the workflow manually from the Actions tab. This copy runs the deterministic rules engine in the browser and does not send request text to a server. The server-side local model is available only in the Next.js deployment.
+## GitHub Pages deployment
+
+GitHub Pages is enabled with the GitHub Actions source. Run the `Publish browser-only BriefReady preview` workflow manually from the Actions tab to rebuild the public demo.
 
 ## Run locally
 
