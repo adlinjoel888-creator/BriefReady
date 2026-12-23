@@ -38,7 +38,10 @@ Run `npm test` for extraction, masking, cleanup, quote verification, model-failu
 
 | Tester | Task | Observation | Fix |
 | --- | --- | --- | --- |
-| Team member 1 | Pending | Not yet recorded | Pending actual test |\n| Team member 2 | Pending | Not yet recorded | Pending actual test |\n| Team member 3 | Pending | Not yet recorded | Pending actual test |\n| Mobile (375px) | Pending final-deployment check | Previous release had Chrome/WebKit layout checks only | Recheck final deployment |
+| Team member 1 | Not recorded | Not recorded | Not recorded |
+| Team member 2 | Not recorded | Not recorded | Not recorded |
+| Team member 3 | Not recorded | Not recorded | Not recorded |
+| Mobile (375px) | Not recorded for this release | Previous release had Chrome/WebKit layout checks only | Recheck final deployment |
 
 Record real inquiry and external tester counts after the team verifies them. No external feedback or real client inquiries are claimed here. Actual inquiry and tester counts remain unverified and must be reported as zero or the real collected count at submission. Automated test files cover extraction, quote verification, PII masking, cleanup, tentative wording, model failure and fallback. The deployment script contains the four specified examples, a messy bullet-list case, a synthetic email case, and invalid-input checks. These checks must be run against both deployed URLs before submission. The repository's previous release had Chrome and WebKit engine checks for the 375px layout; this does not establish a complete current cross-browser pass. Firefox and real Safari application testing remain pending. Do not claim a browser or device pass until it is repeated against the final deployment.
 
