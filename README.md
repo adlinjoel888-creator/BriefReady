@@ -34,7 +34,7 @@ Quote matching establishes provenance and can still miss context. User-edited li
 
 ## Testing
 
-Run `npm test` for extraction, masking, cleanup, quote verification, model-failure and fallback tests. Run `node scripts/check-deployment.mjs https://your-briefready-url` to check the supplied synthetic examples and invalid input.
+Run `npm test` for extraction, masking, cleanup, quote verification, model-failure and fallback tests. The fallback checks the seven intake areas from the Round 1 plan, including responsibilities and definition of done. The question list is capped at eight, with scope and deadline first, then up to two unclear terms before remaining gaps. Copy controls support plain text and Markdown. Run `node scripts/check-deployment.mjs https://your-briefready-url` to check the supplied synthetic examples and invalid input.
 
 | Tester | Task | Observation | Fix |
 | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ Run `npm test` for extraction, masking, cleanup, quote verification, model-failu
 | Team member 3 | Not recorded | Not recorded | Not recorded |
 | Mobile (375px) | Not recorded for this release | Previous release had Chrome/WebKit layout checks only | Recheck final deployment |
 
-Record real inquiry and external tester counts after the team verifies them. No external feedback or real client inquiries are claimed here. Actual inquiry and tester counts remain unverified and must be reported as zero or the real collected count at submission. Automated test files cover extraction, quote verification, PII masking, cleanup, tentative wording, model failure and fallback. `npm test` passed 23 tests. The deployment script was run against both live URLs: all four specified examples, a messy bullet-list case and a synthetic email case returned valid results; every confirmed/unclear quote appeared verbatim in its source; and empty/oversized inputs were rejected. This verifies the API workflow, not manual browser interaction. The repository's previous release had Chrome and WebKit engine checks for the 375px layout; this does not establish a complete current cross-browser pass. Firefox and real Safari application testing remain pending. Do not claim a browser or device pass until it is repeated against the final deployment.
+Record real inquiry and external tester counts after the team verifies them. No external feedback or real client inquiries are claimed here. Actual inquiry and tester counts remain unverified and must be reported as zero or the real collected count at submission. Automated test files cover extraction, quote verification, PII masking, cleanup, tentative wording, model failure and fallback. `npm test` passed 32 tests, including responsibility/definition-of-done checks, question ordering, TC2's brand-colour and budget constraints, and plain-text/Markdown formatting. The deployment script was run against both live URLs before these latest core changes, and it passed all six cases and input-limit checks against the local production build after the changes. Every displayed confirmed/unclear quote appeared verbatim in its source. This verifies the API workflow, not manual browser interaction. The repository's previous release had Chrome and WebKit engine checks for the 375px layout; this does not establish a complete current cross-browser pass. Firefox and real Safari application testing remain pending. Do not claim a browser or device pass until it is repeated against the final deployment.
 
 ## Roadmap
 

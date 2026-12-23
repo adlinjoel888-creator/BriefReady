@@ -18,7 +18,38 @@ test('detailed request captures exact constraints and asks operational questions
  const t=cases[1][1],r=fallback(t);
  assert.ok(r.confirmed.some(x=>x.quote.includes('5-page marketing site')));
  assert.ok(r.confirmed.some(x=>x.quote.includes('launch Jan 15')));
+ assert.ok(r.confirmed.some(x=>x.quote==='$5,000'));
+ assert.ok(r.confirmed.some(x=>x.quote.includes('brand blue #1E3A8A + white')));
  for(const label of ['Hosting','Email service','Spam protection'])assert.ok(r.missing.some(x=>x.label===label));
+});
+test('core intake surfaces responsibilities and definition of done',()=>{
+ const r=fallback('Build a website for our studio.');
+ assert.ok(r.missing.some(x=>x.label==='Responsibilities'));
+ assert.ok(r.missing.some(x=>x.label==='Definition of done'));
+ assert.ok(r.questions.length<=8);
+});
+test('prioritized questions include high-impact scope, deadline, and vague terms',()=>{
+ const r=fallback('Build a modern website quickly.');
+ assert.match(r.questions[0],/how many pages/i);
+ assert.match(r.questions[1],/features/i);
+ assert.match(r.questions[2],/deadline/i);
+ assert.ok(r.questions.some(q=>q.includes('modern')));
+ assert.ok(r.questions.some(q=>q.includes('quickly')));
+});
+test('explicit reviewer and acceptance criteria resolve those decisions',()=>{
+ const r=fallback('The client will approve the site against written acceptance criteria.');
+ assert.ok(!r.missing.some(x=>x.label==='Responsibilities'));
+ assert.ok(!r.missing.some(x=>x.label==='Definition of done'));
+});
+test('explicitly absent approval and completion criteria stay missing',()=>{
+ const r=fallback('We have not assigned a project owner and the acceptance criteria are not defined.');
+ assert.ok(r.missing.some(x=>x.label==='Responsibilities'));
+ assert.ok(r.missing.some(x=>x.label==='Definition of done'));
+});
+test('pending completion criteria do not count as resolved',()=>{
+ const r=fallback('The final approval is pending and the project owner is unassigned.');
+ assert.ok(r.missing.some(x=>x.label==='Responsibilities'));
+ assert.ok(r.missing.some(x=>x.label==='Definition of done'));
 });
 test('tentative budget and page count remain unresolved',()=>{
  const r=fallback('Build a website. Maybe 5-6 pages. Budget around $5000.');
