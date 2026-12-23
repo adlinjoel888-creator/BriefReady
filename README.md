@@ -22,7 +22,7 @@ Open http://localhost:3000. The first development or production build downloads 
 
 ## Architecture
 
-Next.js 14 App Router serves the React workspace and the /api/analyse route. Tailwind CSS and shadcn-style components support the interface. The engine scans vague wording, uses a local SmolLM2 model to classify eligible source clauses, and verifies every displayed quote against the original request. The server assembles the structured result, missing decisions and questions. The deterministic engine supplies a fallback if the local model fails or times out.
+Next.js 14 App Router serves the React workspace and the /api/analyse route. Tailwind CSS and shadcn-style components support the interface. The engine scans vague wording, uses a local SmolLM2 model to classify eligible source clauses, and verifies every displayed quote against the original request. The server assembles the structured result, missing decisions and questions. The deterministic engine supplies a fallback if the local model fails or times out. Confirmed and unclear evidence is filtered against the exact original request before it is displayed.
 
 This implementation uses a small open-weight model instead of the GPT-4o-mini or Gemini provider named in the prompt. Model classification is limited to explicit candidate clauses, and rules produce the missing decisions and questions. Review all output. The model is not a substitute for human judgement.
 
@@ -38,9 +38,9 @@ Run `npm test` for extraction, masking, cleanup, quote verification, model-failu
 
 | Tester | Task | Observation | Fix |
 | --- | --- | --- | --- |
-| Pending team session | Test on an unfamiliar device | Awaiting actual observation | Record actual fix |
+| Team member 1 | Pending | Not yet recorded | Pending actual test |\n| Team member 2 | Pending | Not yet recorded | Pending actual test |\n| Team member 3 | Pending | Not yet recorded | Pending actual test |\n| Mobile (375px) | Pending final-deployment check | Previous release had Chrome/WebKit layout checks only | Recheck final deployment |
 
-Record real inquiry and external tester counts after the team verifies them. No external feedback or real client inquiries are claimed here. Chrome and WebKit engine checks on the previous release covered the 375px layout. Firefox and Safari application testing remain pending. WebKit automation does not establish Safari compatibility.
+Record real inquiry and external tester counts after the team verifies them. No external feedback or real client inquiries are claimed here. Actual inquiry and tester counts remain unverified and must be reported as zero or the real collected count at submission. Automated test files cover extraction, quote verification, PII masking, cleanup, tentative wording, model failure and fallback. The deployment script contains the four specified examples, a messy bullet-list case, a synthetic email case, and invalid-input checks. These checks must be run against both deployed URLs before submission. The repository's previous release had Chrome and WebKit engine checks for the 375px layout; this does not establish a complete current cross-browser pass. Firefox and real Safari application testing remain pending. Do not claim a browser or device pass until it is repeated against the final deployment.
 
 ## Roadmap
 
@@ -52,7 +52,7 @@ The three improvements named in Round 1 are delivered in Round 2. The Round 3 co
 
 ## Disclosures
 
-Codex assisted with implementation, testing and deployment. SmolLM2-135M-Instruct is by Hugging Face and distributed under Apache 2.0. The ONNX conversion is by ONNX Community. See https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct and https://huggingface.co/onnx-community/SmolLM2-135M-Instruct-ONNX. Review actual team contributions and any additional reused material before submission.
+Codex assisted with implementation, testing and deployment. The team must review and complete the contributor-specific feature/commit record before submission; no individual contribution is inferred from the repository owner or commit author alone. SmolLM2-135M-Instruct is by Hugging Face and distributed under Apache 2.0. The ONNX conversion is by ONNX Community. See https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct and https://huggingface.co/onnx-community/SmolLM2-135M-Instruct-ONNX. Review actual team contributions and any additional reused material before submission.
 
 ## Licence
 
