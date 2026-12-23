@@ -9,7 +9,7 @@ export default function Home(){
  const [input,setInput]=useState(example),[source,setSource]=useState(example),[result,setResult]=useState(()=>fallback(example)),[brief,setBrief]=useState(()=>fallback(example).confirmed.map(x=>x.quote)),[checks,setChecks]=useState(()=>deliverables(fallback(example).confirmed).map(x=>({...x,done:false}))),[questions,setQuestions]=useState(()=>fallback(example).questions),[tab,setTab]=useState('Brief'),[selected,select]=useState(''),[mask,setMask]=useState(true),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[demo,setDemo]=useState(false),[error,setError]=useState(''),[priority,setPriority]=useState('All');
  function voice(){
   const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!Recognition){flash('Voice input isn't supported in this browser — try Chrome or Edge, or just type/paste instead.');return}
+  if(!Recognition){flash("Voice input isn't supported in this browser — try Chrome or Edge, or just type/paste instead.");return}
   const rec=new Recognition();rec.lang='en-IN';rec.interimResults=true;
   let base=input;rec.onstart=()=>{setListening(true);flash('Listening…')};rec.onresult=e=>{let transcript=Array.from(e.results).map(r=>r[0].transcript).join(' ');setInput((base?base+' ':'')+transcript)};
   rec.onerror=()=>flash('Voice input could not start. Check microphone access or type your request.');
