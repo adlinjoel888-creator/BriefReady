@@ -4,10 +4,10 @@
 
 ## 1. Working project links
 
-- Primary: https://briefready-ten-bay.vercel.app — previously listed in README; final availability and incognito access still need to be tested.
-- Backup: https://briefready-backup.vercel.app — previously listed in README; final availability and incognito access still need to be tested.
+- Primary: https://briefready-one-nu.vercel.app/ — opened in the current browser. The prefilled sample was analyzed and showed 100% evidence coverage (3/3 confirmed quotes).
+- Backup: https://adlinjoel888-creator.github.io/BriefReady/ — opened in the current browser; this is the browser-only deterministic build and does not send request text to a server.
 
-Do not submit either URL until both are opened successfully in an incognito/private window on a device outside the developer's signed-in session.
+Private/incognito access, a second device, and the complete judge script have not been verified for this final deployment. Check those before claiming them in the submission.
 
 ## 2. Source-code repository
 
