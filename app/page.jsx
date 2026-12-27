@@ -1,5 +1,5 @@
 'use client';
-import {useState} from 'react';
+import {useEffect,useState} from 'react';
 import {Button} from '../components/ui/button';
 import {fallback,cleanRequest,maskPII,explainFlag,deliverables} from '../lib/engine.mjs';
 import {formatCopiedText} from '../lib/copy-format.mjs';
@@ -9,6 +9,24 @@ const roadmap=[['Multi-Stakeholder Clarification Wizard','Collect role-specific 
 export default function Home(){
  const [analysisWarning,setAnalysisWarning]=useState(''),[focusFlag,setFocusFlag]=useState(null),[coach,setCoach]=useState(false),[listening,setListening]=useState(false);
  const [input,setInput]=useState(example),[source,setSource]=useState(example),[result,setResult]=useState(()=>fallback(example)),[brief,setBrief]=useState(()=>fallback(example).confirmed.map(x=>x.quote)),[checks,setChecks]=useState(()=>deliverables(fallback(example).confirmed).map(x=>({...x,done:false}))),[questions,setQuestions]=useState(()=>fallback(example).questions),[tab,setTab]=useState('Brief'),[selected,select]=useState(''),[mask,setMask]=useState(true),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[demo,setDemo]=useState(false),[error,setError]=useState(''),[priority,setPriority]=useState('All'),[copyFormat,setCopyFormat]=useState('plain');
+ const [sessionLoaded,setSessionLoaded]=useState(false);
+ useEffect(()=>{
+  try{
+   const saved=JSON.parse(window.sessionStorage.getItem('briefready-draft-v1')||'null');
+   if(saved?.version===1&&typeof saved.input==='string'&&typeof saved.source==='string'&&saved.result&&Array.isArray(saved.result.confirmed)&&Array.isArray(saved.result.unclear)&&Array.isArray(saved.result.missing)&&Array.isArray(saved.brief)&&saved.brief.every(line=>typeof line==='string')&&Array.isArray(saved.checks)&&saved.checks.every(item=>item&&typeof item.quote==='string'&&typeof item.done==='boolean')&&Array.isArray(saved.questions)&&saved.questions.every(question=>typeof question==='string')){
+    setInput(saved.input);setSource(saved.source);setResult(saved.result);setBrief(saved.brief);setChecks(saved.checks);setQuestions(saved.questions);
+    if(['Brief','Analysis','Questions','Roadmap'].includes(saved.tab))setTab(saved.tab);
+    if(typeof saved.mask==='boolean')setMask(saved.mask);
+    if(['All','High','Later'].includes(saved.priority))setPriority(saved.priority);
+    if(['plain','markdown'].includes(saved.copyFormat))setCopyFormat(saved.copyFormat);
+   }
+  }catch{}
+  setSessionLoaded(true);
+ },[]);
+ useEffect(()=>{
+  if(!sessionLoaded)return;
+  try{window.sessionStorage.setItem('briefready-draft-v1',JSON.stringify({version:1,input,source,result,brief,checks,questions,tab,mask,priority,copyFormat}))}catch{}
+ },[sessionLoaded,input,source,result,brief,checks,questions,tab,mask,priority,copyFormat]);
  function voice(){
   const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!Recognition){flash("Voice input isn't supported in this browser — try Chrome or Edge, or just type/paste instead.");return}
@@ -38,7 +56,7 @@ export default function Home(){
  <main><section className="intro"><div className="eyebrow"><span className="line"/> CLIENT INTAKE</div><h1>From request to <em>ready brief.</em></h1><p>Paste a vague client request. Get a brief that separates what’s confirmed from what’s missing — before you quote.</p></section>
  <section className="inputCard"><div className="cardHead"><div><div className="eyebrow">01 / INPUT</div><h2>Client request</h2></div><button className="ghost" onClick={()=>{setInput(example);flash('Example loaded.')}}>↺ Load example</button></div>
  <label className="sr" htmlFor="request">Client request text</label><textarea id="request" value={input} maxLength={10001} onChange={e=>setInput(e.target.value)} placeholder="Paste your client’s message here…"/>
- <p className="muted">{staticBuild?'Browser-only analysis; your request text is not sent anywhere.':'Your request is processed on the BriefReady server. It is not sent to an external AI provider. Email and phone masking is on by default.'} {listening&&<strong role="status">● Recording</strong>}</p><div className="inputActions"><div className="options">{!staticBuild&&<label><input type="checkbox" checked={mask} onChange={e=>setMask(e.target.checked)}/> Mask emails & phone numbers</label>}<button className="textBtn" onClick={reality}>✧ Reality Check</button><button className="textBtn" onClick={voice}>◉ Voice input</button></div><Button onClick={analyse} disabled={busy}>{busy?'Analysing…':'Analyse Request'} <span>→</span></Button></div>{error&&<p role="alert">{error}</p>}</section>
+ <p className="muted">{staticBuild?'Browser-only analysis; your request text is not sent anywhere.':'Your request is processed on the BriefReady server. It is not sent to an external AI provider. Email and phone masking is on by default.'} Draft changes stay in this browser tab session. {listening&&<strong role="status">● Recording</strong>}</p><div className="inputActions"><div className="options">{!staticBuild&&<label><input type="checkbox" checked={mask} onChange={e=>setMask(e.target.checked)}/> Mask emails & phone numbers</label>}<button className="textBtn" onClick={reality}>✧ Reality Check</button><button className="textBtn" onClick={voice}>◉ Voice input</button></div><Button onClick={analyse} disabled={busy}>{busy?'Analysing…':'Analyse Request'} <span>→</span></Button></div>{error&&<p role="alert">{error}</p>}</section>
  <div className="sectionHead"><div><div className="eyebrow">02 / WORKSPACE</div><h2>Brief workspace</h2></div><div className="copyControls"><label className="copyFormat">Copy format<select aria-label="Copy format" value={copyFormat} onChange={e=>setCopyFormat(e.target.value)}><option value="plain">Plain text</option><option value="markdown">Markdown</option></select></label><button className="ghost" onClick={()=>copy(full(),'full')}>▣ Copy full brief</button></div></div>
  {analysisWarning&&<div className="banner" role="alert">{analysisWarning}</div>}<div className="eyebrow" style={{marginBottom:4}}>RISK REDUCTION SUMMARY</div><p className="riskSummary">{result.unclear.length} vague terms flagged · {result.missing.length} missing decisions surfaced · {result.confirmed.length} confirmed requirements extracted.</p><div className="stats"><div><i className="green"/><strong>{result.confirmed.length}</strong><span>Confirmed</span></div><div><i className="amber"/><strong>{result.unclear.length}</strong><span>Unclear</span></div><div><i className="red"/><strong>{result.missing.length}</strong><span>Missing decisions</span></div></div>
  <div className="workspace"><aside className="source"><div className="eyebrow">SOURCE EVIDENCE</div><h3>Original request</h3><p className="muted">Select a quote to highlight its source.</p><div className="sourceText">{idx<0?source:<>{source.slice(0,idx)}<mark>{source.slice(idx,idx+selected.length)}</mark>{source.slice(idx+selected.length)}</>}</div><div className="evidence" title="Only tool-extracted confirmed items count. Lines added by you are excluded.">{result.confirmed.length?'✓ Evidence coverage: '+evidenceCoverage+'% ('+verifiedCount+'/'+result.confirmed.length+' confirmed quotes verified)':'No confirmed evidence yet'}</div><p className="muted">Only tool-extracted confirmed items count. Lines you add or change are marked “added by you” and excluded from evidence coverage.</p></aside>

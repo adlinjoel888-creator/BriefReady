@@ -35,9 +35,9 @@ This implementation uses a small open-weight model instead of the GPT-4o-mini or
 
 ## Privacy and security
 
-Request text goes to the BriefReady server for processing. It is never sent to an external AI provider, stored in a database or written to application logs. Detected emails and phone numbers are masked before local model classification when masking is enabled. Other personal information may remain. Public model files are downloaded at build time from Hugging Face. The download contains no client text. Avoid submitting sensitive information.
+Request text goes to the BriefReady server for processing. It is never sent to an external AI provider, stored in a database or written to application logs. Request text, analysis and draft edits are kept in this browser tab's `sessionStorage` so a refresh can restore the workspace; they are not saved to an account. Detected emails and phone numbers are masked before local model classification when masking is enabled. Other personal information may remain. Public model files are downloaded at build time from Hugging Face. The download contains no client text. Avoid submitting sensitive information.
 
-Quote matching establishes provenance and can still miss context. User-edited lines are marked as added by you and excluded from evidence coverage. Draft edits last for the current page session. All drafts require human review.
+Quote matching establishes provenance and can still miss context. User-edited lines are marked as added by you and excluded from evidence coverage. Draft edits persist for the current browser tab session and are restored after a page refresh. All drafts require human review.
 
 ## Testing
 
