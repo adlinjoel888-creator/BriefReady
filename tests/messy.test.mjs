@@ -61,6 +61,10 @@ test('inline email greeting and signature can be cleaned',()=>{
  const t="Hi team, we'd like an e-commerce site. Best, Priya (priya@brand.com)";
  assert.equal(cleanRequest(t),"we'd like an e-commerce site.");
 });
+test('multi-line email signature is removed before analysis',()=>{
+ const t="Hi team,\nwe'd like to discuss building an e-commerce site for our clothing brand.\nBest,\nPriya (priya@brand.com)";
+ assert.equal(cleanRequest(t),"we'd like to discuss building an e-commerce site for our clothing brand.");
+});
 test('negative requirements are not confirmed',()=>{
  assert.equal(fallback('We do not need a website.').confirmed.length,0);
 });
