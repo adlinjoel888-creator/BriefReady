@@ -31,3 +31,24 @@ test('questions and conditional requests remain unconfirmed',()=>{
     assert.equal(fallback(text).confirmed.length,0,text);
   }
 });
+test('relative deadlines and full dates are retained verbatim',()=>{
+  const relative=fallback('We need a website in 3 weeks.');
+  assert.ok(relative.confirmed.some(x=>x.quote==='in 3 weeks'));
+  assert.ok(!relative.missing.some(x=>x.label==='Deadline'));
+  const dated=fallback('Launch on 15 January 2027.');
+  assert.ok(dated.confirmed.some(x=>x.quote==='Launch on 15 January 2027'));
+});
+test('a page count does not establish page names',()=>{
+  const r=fallback('Build a 5-page website.');
+  assert.match(r.missing.find(x=>x.label==='Page count and pages').question,/names/);
+});
+test('explicit responsibilities appear in the draft and questions stay unresolved',()=>{
+  const r=fallback('The client will approve the site against written acceptance criteria.');
+  assert.ok(r.confirmed.some(x=>x.quote.includes('client will approve')));
+  assert.ok(fallback('Who will approve the site?').missing.some(x=>x.label==='Responsibilities'));
+});
+test('approximate budgets are shown as unclear',()=>{
+  const r=fallback('Our budget is around 5000 dollars.');
+  assert.ok(r.unclear.some(x=>x.quote==='around 5000 dollars'));
+  assert.ok(r.missing.some(x=>x.label==='Budget'));
+});
