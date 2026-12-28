@@ -30,3 +30,17 @@
 .annotation p{font-size:13px;margin:5px 0 0}
 .realityNote{font-size:13px;color:#365344;background:#edf4e8;padding:10px 12px;border-radius:8px;margin-bottom:0}
 @media(max-width:760px){.annotationGrid{grid-template-columns:1fr}.demoPanel{padding:15px}}
+.voiceControl{display:contents}
+.voiceHelp{flex-basis:100%;font-size:13px;color:#52645a;margin:0}
+.voicePanel,.assistantPanel{border:1px solid #cbdcc9;background:#f5f8f1;border-radius:12px;padding:16px;color:#294335}
+.voicePanel{flex-basis:100%;width:100%}
+.options:has(.voicePanel){flex:1 1 100%}
+.voicePanel label{display:block;font-size:13px;font-weight:650;margin:8px 0 5px}
+.voicePanel textarea{min-height:80px}
+.voiceActions,.assistantActions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.recording{color:#8a332c;font-weight:700}
+.assistantPanel{margin:14px 0}
+.assistantPanel h4{margin-top:0}
+.assistantAnswer{background:white;border:1px solid #dce3db;border-radius:8px;padding:12px;margin-top:12px}
+.assistantAnswer p{margin:5px 0}
+.assistantActions .selectedAction{background:#174d38;color:white;border-color:#174d38}
