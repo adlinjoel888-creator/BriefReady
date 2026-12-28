@@ -29,19 +29,20 @@ test('coaching follows the selected flag through three actionable steps', () => 
   assert.match(steps[2].text, /client/i);
 });
 
-test('assistant accepts a structured local suggestion and retains the flag reason', async () => {
+test('assistant selects a reviewed question using local model scores', async () => {
   const result = await suggestWithLocalModel({kind:'unclear',quote:'modern'}, {
-    generate:async () => [{generated_text:'{"question":"Which style examples do you prefer?","wording":"Style references: to be confirmed."}'}]
+    rank:async () => [-3,-1]
   });
   assert.equal(result.mode, 'local-llm');
-  assert.match(result.question, /style examples/);
+  assert.match(result.question, /visual style/);
+  assert.match(result.wording, /confirmed/i);
   assert.match(result.reason, /reference/i);
 });
 
 test('malformed or unavailable model suggestions use the guided fallback', async () => {
   const flag = {kind:'missing',quote:'Deadline',question:'When is it due?'};
-  for (const generate of [async () => [{generated_text:'invalid'}], async () => { throw Error('offline'); }]) {
-    const result = await suggestWithLocalModel(flag, {generate});
+  for (const rank of [async () => [NaN], async () => { throw Error('offline'); }]) {
+    const result = await suggestWithLocalModel(flag, {rank});
     assert.equal(result.mode, 'rules');
     assert.equal(result.question, flag.question);
   }
