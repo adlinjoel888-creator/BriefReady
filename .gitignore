@@ -5,3 +5,7 @@ out/
 !.env.example
 *.log
 models/
+test-results/
+playwright-report/
+.browser-cache/
+.browser-tmp/
