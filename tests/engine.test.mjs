@@ -25,3 +25,9 @@ test('request cleanup preserves bullet requirements and punctuation',()=>{
  const source='Hello team,\n- Build a booking website!\n- Include a contact form.\nKind regards,\nAlex (alex@example.com)';
  assert.equal(cleanRequest(source),'- Build a booking website!\n- Include a contact form.');
 });
+
+test('questions and conditional requests remain unconfirmed',()=>{
+  for(const text of ['Do we need a website?','If we build a website, we can discuss it later.','We will not need a contact form.']){
+    assert.equal(fallback(text).confirmed.length,0,text);
+  }
+});
