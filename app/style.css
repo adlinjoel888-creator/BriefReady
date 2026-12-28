@@ -44,3 +44,17 @@
 .assistantAnswer{background:white;border:1px solid #dce3db;border-radius:8px;padding:12px;margin-top:12px}
 .assistantAnswer p{margin:5px 0}
 .assistantActions .selectedAction{background:#174d38;color:white;border-color:#174d38}
+.skipLink{position:absolute;left:12px;top:8px;transform:translateY(-180%);z-index:10;background:#174d38;color:#fff;padding:10px 14px;border-radius:6px}
+.skipLink:focus{transform:translateY(0)}
+.providerConsent{display:flex;align-items:center;gap:8px;color:#365344;font-size:14px;margin:10px 0}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #236044;outline-offset:3px}
+.workspace:focus-within{overflow:visible}
+.sourceText,.item,.assistantAnswer{overflow-wrap:anywhere}
+@media(max-width:420px){
+  .inputActions{gap:12px}
+  .options{width:100%}
+  .stats{flex-wrap:wrap}
+  .stats>div{min-width:95px}
+  .copyControls{width:100%}
+  .assistantActions .ghost{white-space:normal}
+}
