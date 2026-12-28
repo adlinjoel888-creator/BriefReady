@@ -18,3 +18,15 @@
 .missingFields input::placeholder{color:#596b60}
 .missingFields small{color:#765018;font-weight:500}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.summaryHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.demoToggle{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:#365344;cursor:pointer}
+.demoPanel{background:#fff;border:1px solid #dce3db;border-radius:14px;padding:20px;margin:0 0 16px}
+.annotationGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.annotation{border:1px solid #c9ddc7;border-radius:9px;background:#f1f7ef;padding:12px;overflow-wrap:anywhere}
+.annotation.unclear{background:#fbf0d5;border-color:#e7d5a8;color:#674c12}
+.annotation.missing{background:#faf0ef;border-color:#e5cecb;color:#723f38}
+.annotation small{display:block;font-size:11px;font-weight:750;letter-spacing:.8px;text-transform:uppercase;margin-bottom:5px}
+.annotation .textBtn{padding:0;text-align:left;overflow-wrap:anywhere}
+.annotation p{font-size:13px;margin:5px 0 0}
+.realityNote{font-size:13px;color:#365344;background:#edf4e8;padding:10px 12px;border-radius:8px;margin-bottom:0}
+@media(max-width:760px){.annotationGrid{grid-template-columns:1fr}.demoPanel{padding:15px}}
