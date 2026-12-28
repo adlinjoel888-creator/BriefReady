@@ -46,8 +46,9 @@ test('clipboard receives the full brief',async({page,context,browserName})=>{
   await page.getByRole('button',{name:/Copy full brief/}).click();
   await expect(page.getByText('Copied to clipboard.')).toBeVisible();
   await expect.poll(()=>page.evaluate(()=>window.__copiedText)).toMatch(/DRAFT BRIEF/);
-  // Headless WebKit does not reliably connect keyboard paste to the OS clipboard.
-  if(browserName!=='chromium') return;
+  // Desktop Linux CI uses a display server for real clipboard paste.
+  const desktopLinux=process.platform==='linux' && test.info().project.name!=='mobile-375' && Boolean(process.env.BRIEFREADY_HEADED);
+  if(browserName!=='chromium'&&!desktopLinux) return;
   const input=page.getByLabel('Client request text');
   await input.fill('');
   await input.focus();
