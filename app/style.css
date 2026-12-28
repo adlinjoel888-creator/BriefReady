@@ -11,3 +11,10 @@
 .chip-unclear{background:#fbf0d5;border-color:#e7d5a8;color:#674c12}
 .missingItem{background:#faf0ef;border-color:#e5cecb}
 .missingItem summary{color:#723f38}
+
+.missingFields{display:grid;gap:10px}
+.missingFields label{display:grid;gap:5px;color:#364a3d;font-size:13px;font-weight:650}
+.missingFields input{width:100%;border:1px solid #cbd8ce;border-radius:8px;padding:9px 11px;background:#fbfcfa;color:#28372e;font-weight:400}
+.missingFields input::placeholder{color:#596b60}
+.missingFields small{color:#765018;font-weight:500}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
