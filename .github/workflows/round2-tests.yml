@@ -3,6 +3,7 @@ name: BriefReady Round 2 checks
 on:
   push:
     branches:
+      - main
       - round2-build-hardening
   pull_request:
     branches:
@@ -20,3 +21,5 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:browser
