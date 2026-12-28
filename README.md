@@ -20,7 +20,7 @@ To enable Gemini, set `BRIEFREADY_AI_PROVIDER=gemini` and `GEMINI_API_KEY` in th
 
 Run `npx playwright install chromium firefox webkit`, then `npm run test:browser`. The suite covers Chromium, Firefox, WebKit and a 375px mobile viewport. It checks clipboard copy and paste, quote highlighting, edited-line evidence, keyboard navigation, unsupported voice messaging and automated WCAG 2.1 A/AA rules. Browser speech recognition and microphone permissions also need a real-device check. Automated accessibility checks do not establish full WCAG conformance.
 
-On Windows, Firefox is omitted by default because its Playwright profile may fail to open in restricted environments. The Linux GitHub Actions job runs all three engines. Set `BRIEFREADY_RUN_FIREFOX=1` to opt in locally on Windows. Clipboard writing is checked in all engines, and OS paste is checked in Chromium. WebKit and Firefox still need a manual OS paste check.
+On Windows, Firefox is omitted by default because its Playwright profile may fail to open in restricted environments. The Linux GitHub Actions job runs all three engines with a display server and checks desktop clipboard paste. Set `BRIEFREADY_RUN_FIREFOX=1` to opt in locally on Windows. Headless checks verify clipboard writing in all engines and paste in Chromium.
 
 To run the same checks against a deployment, set `BRIEFREADY_TEST_URL` to its base URL. The workspace tests mock analysis responses to isolate interface behavior. Verify the deployed API separately.
 
