@@ -8,21 +8,21 @@ BriefReady turns a client request into an editable, evidence-backed draft brief.
 - Backup: https://adlinjoel888-creator.github.io/BriefReady/
 - GitHub: https://github.com/adlinjoel888-creator/BriefReady
 
-The Next.js site defaults to the open-weight SmolLM2 model on the server, with deterministic rules as a fallback. An optional Gemini integration requests structured JSON and is available only when the operator configures it and the user opts in for the request. The GitHub Pages backup runs the deterministic browser-only engine and does not send request text to a server.
+The Next.js site defaults to the open-weight SmolLM2 model on the server, with deterministic rules as a fallback. An optional Gemini integration is available only when the operator configures it and the user explicitly opts in for a request. The current live primary reports that this provider is unavailable; the checks below used the local model. The GitHub Pages backup runs the deterministic browser-only engine and does not send request text to a server.
 
 ## Run locally
 
 Use Node.js 20 or newer. Run `npm ci`, then `npm run dev` and open the local URL printed by Next.js. The first server build downloads the checksum-pinned local model. Run `npm test` for unit tests and `npm run build` for a production build.
 
-To enable Gemini, set `BRIEFREADY_AI_PROVIDER=gemini` and `GEMINI_API_KEY` in the server environment. The default model is `gemini-2.0-flash`. Set `GEMINI_MODEL` to an available compatible model if needed. The interface asks for consent before sending a request to Gemini. Email and phone masking is enabled by default. Provider failures and malformed responses trigger one retry followed by the rule-based fallback.
+To enable the optional Gemini integration, set `BRIEFREADY_AI_PROVIDER=gemini` and `GEMINI_API_KEY` in the server environment. The interface asks for consent before sending a request to Gemini. Email and phone masking is enabled by default. Provider failures and malformed responses trigger one retry followed by the rule-based fallback.
 
 ## Browser and accessibility checks
 
-Run `npx playwright install chromium firefox webkit`, then `npm run test:browser`. The suite covers Chromium, Firefox, WebKit and a 375px mobile viewport. It checks clipboard copy and paste, quote highlighting, edited-line evidence, keyboard navigation, unsupported voice messaging and automated WCAG 2.1 A/AA rules. Browser speech recognition and microphone permissions also need a real-device check. Automated accessibility checks do not establish full WCAG conformance.
+Run `npx playwright install chromium firefox webkit`, then `npm run test:browser`. The suite covers Chromium, Firefox, WebKit and a 375px mobile viewport. It checks clipboard copy and paste, quote highlighting, edited-line evidence, keyboard navigation, unsupported voice messaging and automated WCAG 2.1 A/AA rules. Browser speech recognition and microphone permissions still need a real-device check. Automated accessibility checks do not establish full WCAG conformance.
 
-On Windows, Firefox is omitted by default because its Playwright profile may fail to open in restricted environments. The Linux GitHub Actions job runs all three engines with a display server and checks desktop clipboard paste. Set `BRIEFREADY_RUN_FIREFOX=1` to opt in locally on Windows. Headless checks verify clipboard writing in all engines and paste in Chromium.
+On Windows, Firefox is omitted by default because its Playwright profile may fail to open in restricted environments. GitHub Actions runs the cross-browser suite on Linux and has a headed desktop clipboard job using Xvfb. Headless checks verify clipboard writing in all three engines. Set `BRIEFREADY_RUN_FIREFOX=1` to opt in locally on Windows.
 
-To run the same checks against a deployment, set `BRIEFREADY_TEST_URL` to its base URL. The workspace tests mock analysis responses to isolate interface behavior. Verify the deployed API separately.
+To run workspace checks against a deployment, set `BRIEFREADY_TEST_URL` to its base URL. Workspace tests mock analysis responses to isolate interface behavior; the Section 11 deployment checks below exercise the real primary API and browser-only backup.
 
 ## Round 2 and Round 3
 
@@ -30,11 +30,43 @@ The Round 2 implementation delivers the three improvements listed in Round 1. Th
 
 ## Privacy and model
 
-Primary request text is processed by the BriefReady server. It is sent to Gemini only after the user opts in when that provider is configured. Email and phone numbers are masked before model processing when masking is enabled. Other personal information can remain. Request text, results, and edits use this tab's sessionStorage. Avoid submitting sensitive data. All generated content requires human review.
+Primary request text is processed by the BriefReady server. It is sent to Gemini only after the operator configures the provider and the user opts in. Email and phone numbers are masked before model processing when masking is enabled. Other personal information can remain. Request text, results, and edits use this tab's sessionStorage. Avoid submitting sensitive data. All generated content requires human review.
 
-## Verification
+## Section 11: Example test cases
 
-Run the commands above to reproduce the current checks. Unit tests cover evidence extraction and verification, PII masking, structured provider responses, retry and fallback behaviour, input validation and API error handling. No real client inquiries or external tester observations are claimed. See the browser test suite for the exact automated checks. Manual screen-reader, microphone and deployment checks remain necessary.
+All four supplied cases and two additional synthetic messy inputs were checked against the live primary API. The API used the local model for each request, returned HTTP 200, and every Confirmed and Unclear quote appeared verbatim in the input. Empty, whitespace-only and over-10,000-character requests returned HTTP 400.
+
+| Case | Primary result (Confirmed / Unclear / Missing) | Backup UI result | Evidence check |
+| --- | --- | --- | --- |
+| TC1: “Build a modern website quickly” | 1 / 2 / 8 | 1 / 2 / 8 | 100% |
+| TC2: Detailed five-page marketing site | 6 / 0 / 6 | 6 / 0 / 6 | 100% |
+| TC3: Messy bakery WhatsApp request | 2 / 7 / 7 | 2 / 7 / 7 | 100% |
+| TC4: E-commerce email with signature | 1 / 0 / 8 | 1 / 0 / 8 | 100% |
+| Synthetic bullets | 4 / 1 / 7 | — | 100% |
+| Synthetic email | 2 / 0 / 6 | 2 / 0 / 6 | 100% |
+
+TC4 also passed the Reality Check note on both sites. The cleaned request was analysed while the original remained available for quote evidence. The primary showed “1 email address masked before analysis.” The backup runs locally in the browser and sends no request text to a server.
+
+Live Chrome checks at 375px found no horizontal overflow on either site. Copy succeeded, source highlighting worked, and the accessibility scan reported no WCAG 2.1 A/AA violations for the checked page states. The website smoke checks used synthetic inputs only; they are not team user-testing sessions or real client inquiry evidence.
+
+## Section 12: Build priority record
+
+| Priority | Status | Verification |
+| --- | --- | --- |
+| 1. Core loop on messy input | Implemented | TC1–TC4 and two additional synthetic inputs completed on Primary; TC1–TC4 plus synthetic email completed on Backup. Editing, evidence, copy and source highlighting work. |
+| 2. Reliability | Implemented | Exact-source quote checks passed, invalid input was rejected, primary used the local model, and the tested build includes rule fallback and retry coverage. |
+| 3. Demo proofing | Implemented | Prefilled request, Load Example, risk summary, source evidence, editable brief and user-added-line handling are covered by the browser suite. |
+| 4. Roadmap and user-testing evidence | Roadmap implemented; team sessions in progress | Three Round 3 roadmap items are visible. Per the team’s instruction, Section 10 human sessions are being completed by the team and are not claimed here. |
+| 5. Voice and assistant | Implemented and automated checks passed | Browser suite covers transcript review/insertion, unsupported-browser messaging, assistant behavior, and keyboard navigation. Real microphone behavior still needs a device check. |
+| 6. Cross-browser and 375px pass | Automated Chromium, Firefox, WebKit and 375px checks passed | GitHub Actions passed the browser suite and headed desktop clipboard job. WebKit was tested; a physical Safari device/browser was not available for a direct test. |
+| 7. Backup deployment | Live and checked | GitHub Pages is browser-only and deterministic; the Chrome checks passed without a server API. |
+| 8. Submission text blocks | Drafted | Six draft blocks are in `SUBMISSION_NOTES.md`. The team must verify team-specific facts and review before submitting. |
+
+On 2026-12-28, GitHub Actions run #11 on commit `c0abc4c` passed the Round 2 test workflow, including unit tests, build and headed clipboard checks. Publish run #32 on the same commit passed the GitHub Pages build and deployment. Earlier run #8 on `85f6271` passed the Chromium, Firefox, WebKit and 375px browser matrix. The primary and backup URLs above were also checked live.
+
+## User-testing status
+
+The team is still completing the three human sessions required by Section 10. No team-member observations, external tester counts or real client inquiry counts are asserted. Automated checks and Codex smoke checks do not replace team sessions. Record the actual observations after the team finishes.
 
 ## Disclosures
 
