@@ -1,27 +1,50 @@
 # BriefReady
 
-BriefReady turns a client request into an editable, evidence-backed draft brief. Analyse a request, review verified quotes and missing decisions, edit the brief and questions, and check every quote against its original source.
+BriefReady turns client requests into editable, evidence-backed draft briefs. It separates confirmed wording, unclear phrases and missing decisions, then creates a checklist and prioritized client questions.
 
 ## Live links
 
 - Primary: https://briefready-one-nu.vercel.app/
 - Backup: https://adlinjoel888-creator.github.io/BriefReady/
-- GitHub: https://github.com/adlinjoel888-creator/BriefReady
+- Source: https://github.com/adlinjoel888-creator/BriefReady
 
-The primary Next.js site uses the free open-weight SmolLM2 model locally on the server, with deterministic rule-based analysis as a fallback. The GitHub Pages backup runs the deterministic browser-only engine. Neither requires OPENAI_API_KEY or a paid GPT/Gemini service. The backup keeps request text in the browser and does not send it to a server.
+The primary runs a free open-weight SmolLM2 model locally on the server, with deterministic rule-based fallback. The GitHub Pages backup runs deterministic analysis in the browser and sends no request text to a server. Neither uses OPENAI_API_KEY or a paid GPT/Gemini API.
 
 ## Round 2 and Round 3
 
-The Round 2 implementation delivers the three improvements listed in Round 1. The Round 3 roadmap is: (1) a multi-stakeholder clarification wizard with role-specific questions, shareable questionnaires, tracked answers, and brief updates from confirmed responses; (2) scope comparison that highlights additions/removals, flags contradictions and new ambiguity, and keeps history; and (3) formal, summary, or detailed exports with next steps, client approval checks, and a control for internal notes. These are planned later-round features, not part of this release.
+Round 2 delivers the three improvements named in Round 1. Round 3 roadmap commitments are: (1) a role-specific, shareable multi-stakeholder clarification wizard that tracks answers and updates briefs; (2) request-version comparison that highlights additions and removals, flags ambiguity and contradictions, and records history; and (3) formal, summary and detailed client-ready exports with next steps, approval checks and internal-note controls. These are planned later-round features, not built features.
 
 ## Privacy and model
 
-Primary request text is processed by the BriefReady server and not sent to an external AI provider or stored in a database. Email and phone numbers are masked before model classification when masking is enabled. Other personal information can remain. Request text, results, and edits use this tab's sessionStorage. Avoid submitting sensitive data. All generated content requires human review.
+The primary sends requests to the BriefReady server for local processing. Request text is not sent to an external AI provider, stored in a database or written to application logs. Email and phone masking is enabled by default before model classification. Other personal information may remain. Request text, results and edits are kept in this browser tab's sessionStorage. All output requires human review.
 
-## Verification
+## Section 11: Example test cases
 
-npm test passed 43 automated tests locally and npm run build completed successfully. Automated tests cover evidence extraction and verification, PII masking, fallback behaviour, input validation, and API error handling. No real client inquiries or external tester observations are claimed. Manual review of the final live deployments is still required; prior browser checks do not establish a full current browser/device pass.
+The automated tests cover the four prompt examples: vague request, detailed website request, WhatsApp-style message and email with a signature. They also cover messy bullets, a synthetic email, quote verification, model failure and retry, fallback output, masking, invalid JSON, empty and oversized input, Demo Mode annotations and missing-decision reasons.
+
+The deployment checker in scripts/check-deployment.mjs runs six synthetic examples against the primary API, verifies every returned confirmed or unclear quote appears in its input, and checks invalid input. The browser-only backup has no API route; check it through the page UI instead.
+
+CI baseline: GitHub Actions run #15 for code commit 7939c2d passed all 54 tests (0 failed), built the browser-only site and deployed GitHub Pages. The run did not perform a real team session or a mobile/cross-browser matrix.
+
+A Codex browser smoke check on 2026-12-28 ran the vague TC1 sample on both live sites. Both separated website as confirmed from modern and quickly as unclear, showed 100% evidence coverage, and allowed source highlighting. On the primary, an added brief line was visibly marked as added by you while the evidence count remained based on extracted source quotes. These are technical smoke checks, not team user testing.
+
+## Section 12: Build priority record
+
+| Priority | Status | Evidence |
+| --- | --- | --- |
+| 1. Core loop on messy input | Implemented | Request, analysis, editable brief, checklist, questions and copy controls are present. |
+| 2. Reliability | Implemented | Rule fallback, quote verification, input validation, request timeout and one retry are covered by tests. |
+| 3. Demo proofing | Implemented | Prefilled example, Load Example, risk summary, source evidence and user-added-line handling are present. |
+| 4. Roadmap and user-testing evidence | Roadmap implemented; team testing in progress | The three roadmap commitments are visible in the app. Human testing results are not claimed until the team records them. |
+| 5. Voice and assistant | Implemented; browser checks pending | Voice input and graceful unsupported-browser messaging, explanations and Coach Me are present. |
+| 6. Cross-browser and 375px mobile pass | Not yet verified | Do not claim Chrome/Firefox/Safari clipboard, voice-degradation or current mobile results until those checks are run. |
+| 7. Backup deployment | Live | GitHub Pages is browser-only and deterministic; it is a functional fallback but does not run the primary's server-side model. |
+| 8. Submission text blocks | Drafted; team review pending | SUBMISSION_NOTES.md contains six draft blocks that need real team details and review. |
+
+## User-testing honesty
+
+The team is still completing Section 10 user testing. No team-member observations, external tester counts or real client inquiry counts are asserted here. Automated tests and Codex smoke checks do not replace the three real team sessions required by the prompt. Record actual results after those sessions.
 
 ## Disclosures
 
-Codex assisted with implementation and testing. Team members should record only their actual contributions. SmolLM2-135M-Instruct is distributed under Apache 2.0; see the model license and source links in this repository. The application source is MIT licensed.
+Codex assisted with implementation, testing and deployment. Team members should record only their actual contributions. SmolLM2-135M-Instruct is distributed under Apache 2.0; the application source is MIT licensed. See MODEL-LICENSE.txt for model details.
