@@ -44,13 +44,14 @@ The Round 1 plan proposed a React + Vite frontend with a separate Node/Express b
 
 The original three-stage pipeline's evidence principle remains: rule-based scan, structured candidate classification, then quote verification against the original request. The three improvements named in Round 1 are delivered in Round 2. The Round 3 commitments below are the next tier of value.
 
-## Section 15(6): Three improvements
+## Round 3: Three functional improvements — implementation added, final verification pending
 
-1. **Multi-Stakeholder Clarification Wizard** — role-specific questions for parties implied by the request (client, designer, developer and content owner), with a shareable questionnaire that tracks answers and updates the brief.
-2. **Scope Comparison & Change Detection** — compare a revised request with the original, highlight changes, identify new ambiguities or contradictions, and flag scope creep.
-3. **Client-Ready Brief Export** — professional PDF/HTML export with formal proposal, quick summary and detailed specification templates, next steps and client approval checkboxes.
+1. **Multi-Stakeholder Clarification Wizard** — role-specific questions for client/decision maker, designer, developer/technical owner and content owner; separate share links; response-link import; per-answer review and acceptance; accepted answers are appended to the editable brief as stakeholder-confirmed user content. Questionnaire links do not include the source request. Verify cross-device response/import in the deployed build.
+2. **Scope Comparison & Change Detection** — compare original or previous revision with the new request; show added/removed statements; flag selected vague terms, likely scope expansions, and possible page-count, budget and deadline conflicts; retain saved revision history. Detection is deterministic and heuristic, so warnings require human review.
+3. **Client-Ready Brief Export** — formal proposal, quick summary and detailed specification templates; HTML download; print dialog for Save as PDF; next steps and client approval checkboxes. Internal notes are excluded unless the user explicitly opts in.
 
-These are planned functional additions, not cosmetic changes. They are roadmap commitments and must not be described as already built.
+The implementation is integrated in the application workspace. Automated unit coverage was added for role question generation, scope change detection, export privacy and questionnaire-link parsing. Do not claim live deployment or PDF artifact update until the branch CI and PDF regeneration are verified.
+
 
 ## Team review before submission
 
