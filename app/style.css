@@ -50,18 +50,6 @@
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #236044;outline-offset:3px}
 .workspace:focus-within{overflow:visible}
 .sourceText,.item,.assistantAnswer{overflow-wrap:anywhere}
-.verificationPanel{margin-top:22px;padding:16px;border:1px solid #cbdcc9;background:#f7f9f5;border-radius:12px;color:#294335}
-.verificationPanel>h3{margin-top:0}
-.verificationCases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
-.verificationCases>div{display:flex;flex-direction:column;gap:4px;padding:10px;background:#fff;border:1px solid #dce3db;border-radius:8px;overflow-wrap:anywhere}
-.verificationCases strong{font-size:13px;color:#174d38}
-.verificationCases span{font-size:12px}
-.verificationPanel details{margin-top:9px;padding:10px 12px;background:#fff;border:1px solid #dce3db;border-radius:8px}
-.verificationPanel summary{font-weight:700;color:#174d38;cursor:pointer}
-.verificationPriorities{padding-left:22px;margin:10px 0 3px}
-.verificationPriorities li{padding:4px 0;font-size:13px;line-height:1.45}
-.verificationLink{display:inline-block;margin-top:12px}
-@media(max-width:540px){.verificationCases{grid-template-columns:1fr}.verificationPanel{padding:12px}}
 @media(max-width:420px){
   .inputActions{gap:12px}
   .options{width:100%}
@@ -71,17 +59,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   .assistantActions .ghost{white-space:normal}
 }
 .sourceText:focus-visible{outline:3px solid #236044;outline-offset:3px}
-.roadmapDialog{width:min(560px,calc(100% - 28px));max-height:calc(100% - 32px);overflow:auto;border:1px solid #cbdcc9;border-radius:16px;padding:24px;background:#fff;color:#202d29;box-shadow:0 16px 50px #172d2540}
-.roadmapDialog::backdrop{background:#172d2566}
-.roadmapHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.roadmapHead h2{margin:4px 0 0}
-.roadmapList{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
-.roadmapList li{border:1px solid #dce4da;border-radius:10px;padding:14px;background:#f7f9f5}
-.roadmapList h3{margin:5px 0;font-size:16px}
-.roadmapList p{margin:4px 0;color:#52645a;line-height:1.5}
-.projectRecords{margin:20px 0 0;background:#fff}
-.projectRecords>summary{color:#52645a;font-size:13px}
-@media(max-width:540px){.roadmapDialog{padding:16px}.roadmapButton{white-space:normal}}
 @media(max-width:760px){
   .sourceText{max-height:260px;overflow:auto}
   .chip,.textBtn{min-height:36px}
