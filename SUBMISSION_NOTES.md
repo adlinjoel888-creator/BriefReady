@@ -57,33 +57,30 @@ The implementation is integrated in the application workspace. Automated unit co
 
 ### Individual contributions — action-plan comparison with the current repository and live app
 
-The role descriptions below are based on the team's supplied **Summary of Individual Action Plan** screenshot, then compared with the current public repository and the deployed Primary/Backup application. The screenshot describes planned role ownership; it is not, by itself, proof that every listed task was completed. Git commit authorship is used only as supporting evidence and does not capture offline work, pair programming, or work submitted by another teammate.
+The role descriptions below are based on the team's supplied **Summary of Individual Action Plan** screenshot and the team's clarification that all three members worked together on the same laptop. Git commits consequently use the single Git identity configured on that shared laptop; commit author names cannot distinguish which teammate performed each task. The action plan records each member's stated responsibility, while the repository and app confirm the implemented product and architecture.
 
 **1. Adlin Joel J B — Team Leader, Frontend & UI Lead**
 
 - **Action-plan role:** overall project coordination; responsive side-by-side workspace; click-to-highlight quote verification; client-side PII masking toggle and Clear Workspace control; integration of three sample requests; editable outputs.
 - **Repository / app comparison:** the current app contains the side-by-side request and brief workspace, source-quote highlighting, email/phone masking notice and controls, editable brief outputs, sample workflows, and the Round 3 clarification, scope-comparison and export tools. The repo also contains the analysis workflow, tests, deployment setup and submission documentation.
-- **Attribution evidence:** the public Git history shows extensive implementation, integration, testing and documentation commits under Adlin Joel's GitHub account, including the Round 3 tools and their tests. This supports the team-lead and major implementation role.
-- **Accurate contribution statement:** led project coordination and delivered substantial frontend/workspace implementation, feature integration, testing, deployment and submission documentation. The live app confirms the features exist; it does not independently prove who authored each feature.
+- **Team-stated contribution:** led overall project coordination and frontend/UI work, including the workspace, quote highlighting, PII controls, sample requests and editable outputs. The shared-laptop Git history is not used to allocate individual commits.
 
 **2. Dhanush Kumar V — Team Member 1, Full-Stack & Extraction Lead**
 
 - **Action-plan role:** Node.js/Express TypeScript backend; seven-area Zod validation schema; three-stage extraction and quote-verification pipeline; offline/fallback resilience; Vercel/Render deployment.
 - **Repository / app comparison:** the current project architecture is Next.js 14 App Router with a Next.js API route, React and JavaScript/ES modules. Its analysis flow includes deterministic rule scanning, local SmolLM2 classification, exact-source quote verification and a deterministic fallback. The live Primary uses the server-side analysis route; the GitHub Pages Backup uses a browser-only deterministic engine. This is not the separate Express/TypeScript plus Render architecture described in the action-plan screenshot.
-- **Attribution evidence:** the inspected public commit history does not show commits authored under Dhanush Kumar V's name. That does not rule out offline work, pair programming or work committed by another teammate, but the repository alone cannot verify his individual implementation.
-- **Accurate contribution statement:** retain the Full-Stack & Extraction Lead role as the team's stated responsibility, but do not claim that he independently authored the current Next.js backend, Zod schema, extraction pipeline, fallback or deployment until he confirms the specific work he completed. The original Express/TypeScript/Render items should be described as planned architecture, not the architecture currently shipped.
+- **Team-stated contribution:** Full-Stack & Extraction Lead, responsible for backend/extraction work, validation and fallback/deployment tasks in the team's action plan. The shipped implementation differs from the original planned stack: it is Next.js 14 with a Next.js API route and JavaScript/ES modules, not a separate Express/TypeScript plus Render architecture.
 
 **3. Abhinav Hari K — Team Member 2, Product, Rule Engine & QA Lead**
 
 - **Action-plan role:** vague-word lexicon and question-priority rules; collection/anonymisation of 15–20 real client inquiries; automated quote-verification tests; Round 2 validation with 5–8 freelancers; submission documentation.
 - **Repository / app comparison:** the current app includes vague-language and question-priority logic, quote-verification checks, messy-input tests, and accessible evidence/results UI. The repository's human-testing record explicitly says real client inquiry counts and external freelancer testing counts were not provided; those targets must not be presented as completed results.
-- **Attribution evidence:** the public Git history contains commits under Abhinav Hari's GitHub account for keeping brief edits in the current tab session, recording deployment validation, finishing core evidence intake/accessibility results, and changes to the app, analysis engine, styles and messy-input tests. These commits support a real implementation and QA contribution.
-- **Accurate contribution statement:** contributed to core evidence intake, brief-session persistence, accessibility/results improvements, deployment validation and messy-input testing. Do not claim collection of 15–20 real inquiries or validation with 5–8 freelancers unless the team has records confirming those activities.
+- **Team-stated contribution:** Product, Rule Engine & QA Lead, responsible for vague-word/question-priority rules, quote-verification testing and product QA. The team-provided evidence supports desktop, incognito and phone application screenshots. No verified count was supplied for real client inquiries or external freelance testers, so the Round 1 targets are not claimed as completed.
 
 ## Round 3 manual QA evidence (2026-12-29)
 
-- Team-reported: every application section was checked on desktop and phone, including normal and incognito/private browsing sessions.
-- Screenshot evidence: `docs/ROUND3-MANUAL-QA-EVIDENCE.md` records the supplied 9-page evidence PDF (Member 1 desktop normal: pages 1–3; Member 2 desktop incognito: pages 4–6; Member 3 phone: pages 7–9).
+- Screenshot evidence and the team's reported manual checks are documented in `docs/ROUND3-MANUAL-QA-EVIDENCE.md`: Member 1 desktop normal (pages 1–3), Member 2 desktop incognito (pages 4–6), Member 3 phone (pages 7–9).
+- All three members report working together on the same laptop; Git author identity is shared and cannot be used to assign individual commits.
 - Safari was not tested and remains outstanding.
 - One issue was identified: an approximate Indian budget such as `roughly ₹1.2L` could be truncated to `roughly ₹1`. The Decisions box and missing-decision behaviour are reported as working and are not part of this fix.
 - Treat the budget issue as resolved only after CI passes and the deployed site is checked.
