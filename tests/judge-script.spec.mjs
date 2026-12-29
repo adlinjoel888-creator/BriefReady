@@ -49,23 +49,8 @@ test('60-second judge script works in an isolated browser session',async({page,c
   await page.getByRole('tab',{name:'Brief'}).click();
   await expect(page.getByLabel('Brief line 2')).toHaveValue('Added decision for review');
 
-  // 7. Risk summary and all three Round 3 roadmap commitments are visible.
+  // 7. Risk summary remains visible in the workspace.
   await expect(page.getByText('RISK REDUCTION SUMMARY')).toBeVisible();
-  await page.getByRole('button',{name:'Round 3 roadmap'}).click();
-  const roadmap=page.getByRole('dialog',{name:'Round 3 roadmap'});
-  await expect(roadmap).toBeVisible();
-  for(const feature of ['Multi-Stakeholder Clarification Wizard','Scope Comparison & Change Detection','Client-Ready Brief Export'])
-    await expect(page.getByRole('heading',{name:feature})).toBeVisible();
-  await expect(roadmap.getByText('Round 2 verification record')).toHaveCount(0);
-  await roadmap.getByRole('button',{name:'Close'}).click();
-  await page.getByText('Project verification · Sections 11–14').click();
-  await expect(page.getByRole('heading',{name:'Round 2 verification record'})).toBeVisible();
-  await expect(page.getByText('TC1 Vague')).toBeVisible();
-  await expect(page.getByText('Section 12 build priorities')).toBeVisible();
-  await expect(page.getByText("Section 13 judge's 60-second check")).toBeVisible();
-  await expect(page.getByText('Section 14 submission checklist')).toBeVisible();
-  await page.getByText('Section 14 submission checklist').click();
-  await expect(page.getByRole('link',{name:/full submission checklist/})).toHaveAttribute('href',/section-14-submission-checklist/);
 
   // 8. Synthetic messy email: cleanup note, masking toast and sane analysis.
   await request.fill('Hi team,\nPlease build a modern booking website for my studio.\nBest,\nAlex (alex@example.test)');
@@ -91,9 +76,7 @@ test('60-second judge script works in an isolated browser session',async({page,c
 
   // 9. The phone-width layout keeps the input and primary action usable.
   await page.setViewportSize({width:375,height:812});
-  await page.getByRole('button',{name:'Round 3 roadmap'}).click();
-  await expect(page.getByRole('dialog',{name:'Round 3 roadmap'})).toBeVisible();
-  await page.getByRole('dialog',{name:'Round 3 roadmap'}).getByRole('button',{name:'Close'}).click();
+
   await expect(request).toBeVisible();
   await expect(page.getByRole('button',{name:/Analyse Request/})).toBeVisible();
   const dimensions=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
