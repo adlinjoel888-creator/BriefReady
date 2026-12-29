@@ -79,8 +79,12 @@ para('Email addresses and phone numbers are masked before local model processing
 heading('What Changed From the Round 1 Plan');
 para('The planned React + Vite frontend and Node/Express backend were consolidated into Next.js 14 to reduce integration overhead during the build window. The planned three-stage analysis remains the design. Click-to-highlight evidence, PII masking and question-priority filtering are present in Round 2.');
 para('The three improvements named in Round 1 are delivered in Round 2. The Round 3 commitments below are the next tier of value.');
-heading('Section 15(6): Three improvements');
-para('Multi-Stakeholder Clarification Wizard: role-specific questions, shareable questionnaires and tracked answers. Scope Comparison & Change Detection: request-version diffs, new ambiguity and contradiction flags, and change history. Client-Ready Brief Export: formal, summary and detailed export templates with next steps and approval checks. These are planned functional additions, not Round 2 features.');
+heading('Round 3: Three functional improvements');
+para('The Round 1 improvements were delivered in Round 2. The Round 3 commitments are now implemented in the application workspace.');
+para('1. Multi-Stakeholder Clarification Wizard: role-specific question sets for client/decision maker, designer, developer/technical owner and content owner. Each role has a shareable questionnaire link. Stakeholders submit responses; the project owner imports the response link, reviews individual answers, accepts selected answers and adds them to the brief as stakeholder-confirmed user content. The original client request is not embedded in the share link.');
+para('2. Scope Comparison & Change Detection: compare a revised request with the original or previous saved revision. The tool displays verbatim additions and removals, possible scope expansions, ambiguous wording, and heuristic conflicts for page count, budget and deadline. Saved revisions appear in a change history. These are prompts for human review, not guaranteed semantic conclusions.');
+para('3. Client-Ready Brief Export: download a standalone HTML brief or open a print-ready document and choose Save as PDF. Formal proposal, quick summary and detailed specification templates include the current brief, open decisions, deliverables checklist, client questions, next steps and client approval checkboxes. Internal notes are excluded unless explicitly included.');
+para('The tools are integrated into the existing workspace and keep state in browser sessionStorage. Stakeholder response links contain questionnaire data in the URL fragment; do not include confidential source messages or sensitive information. The PDF is a draft requiring human review. Automated tests cover core logic; final deployment verification is recorded separately.');
 
 doc.addPage();
 pageHeader(3, 'Validation');
