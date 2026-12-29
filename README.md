@@ -94,9 +94,31 @@ The expanded judge path passed in a fresh Chromium context against both live Pri
 
 This checklist distinguishes the work completed in the repository from real-world evidence and final submission actions that only the team can verify. No private client inquiry was used; the email examples are synthetic.
 
-## User-testing status
+## Section 10: User testing and evidence
 
-The team is still completing the three human sessions required by Section 10. No team-member observations, external tester counts or real client inquiry counts are asserted. Automated checks and Codex smoke checks do not replace team sessions. Record the actual observations after the team finishes.
+### Live automated checks
+
+On 2026-12-29, automated Chromium checks passed on both live deployments at desktop and 375px emulated mobile widths. Each checked analysis, source highlighting, editing and the user-added label, clipboard paste and layout fit using a synthetic request. The results are in `scripts/section10-automated-results.json`. Repeat with `node scripts/section10-live-check.mjs` after installing Playwright Chromium. The script overwrites the recorded results with the new run.
+
+These checks are automated, and the mobile viewport is emulated. They do not count as human sessions or physical-phone tests.
+
+### Human evidence
+
+The user reported that the site opened on a phone and that voice input worked. The device/browser, session duration and detailed observations were not recorded. These reports do not establish a complete 10-minute team session.
+
+| Participant | Device/browser | Task tried | Observation | Fix made | Status |
+| --- | --- | --- | --- | --- | --- |
+| Team member 1 | Pending | Pending | Pending | Pending | Not recorded |
+| Team member 2 | Pending | Pending | Pending | Pending | Not recorded |
+| Team member 3 | Pending | Pending | Pending | Pending | Not recorded |
+
+| Collection | Verified record |
+| --- | --- |
+| Real client inquiries collected | Count not provided |
+| External freelance testers | Count not provided |
+| Completed 10-minute team sessions | None documented yet |
+
+Each team member should spend about 10 minutes on the live site using a device or browser they do not usually develop with. Include one physical phone or a 375px mobile view. Record the actual task, observation and fix above. If nothing needed fixing, write "No issue observed" only when that reflects the session. Enter actual inquiry and tester counts, including zero if verified. Round 1 targets were 15-20 inquiries and 5-8 freelancers. Do not substitute targets for results.
 
 ## Disclosures
 
