@@ -18,7 +18,7 @@ To enable the optional Gemini integration, set `BRIEFREADY_AI_PROVIDER=gemini` a
 
 ## Browser and accessibility checks
 
-Run `npx playwright install chromium firefox webkit`, then `npm run test:browser`. The suite covers Chromium, Firefox, WebKit and a 375px mobile viewport. It checks clipboard copy and paste, quote highlighting, edited-line evidence, keyboard navigation, unsupported voice messaging and automated WCAG 2.1 A/AA rules. Browser speech recognition and microphone permissions still need a real-device check. Automated accessibility checks do not establish full WCAG conformance.
+Run `npx playwright install chromium firefox webkit`, then `npm run test:browser`. The suite covers Chromium, Firefox, WebKit and a 375px mobile viewport. It checks clipboard copy and paste, quote highlighting, edited-line evidence, keyboard navigation, unsupported voice messaging and automated WCAG 2.1 A/AA rules. The user reports that voice input works. The device and browser were not recorded, so this does not establish support on every device. Automated accessibility checks do not establish full WCAG conformance.
 
 On Windows, Firefox is omitted by default because its Playwright profile may fail to open in restricted environments. GitHub Actions runs the cross-browser suite on Linux and has a headed desktop clipboard job using Xvfb. Headless checks verify clipboard writing in all three engines. Set `BRIEFREADY_RUN_FIREFOX=1` to opt in locally on Windows.
 
@@ -63,7 +63,7 @@ Live Chrome checks at 375px found no horizontal overflow on either site. Copy su
 | 2. Reliability | Implemented | Exact-source quote checks passed, invalid input was rejected, primary used the local model, and the tested build includes rule fallback and retry coverage. |
 | 3. Demo proofing | Implemented | Prefilled request, Load Example, risk summary, source evidence, editable brief and user-added-line handling are covered by the browser suite. |
 | 4. Roadmap and user-testing evidence | Roadmap implemented; team sessions in progress | Three Round 3 roadmap items are visible. Per the team’s instruction, Section 10 human sessions are being completed by the team and are not claimed here. |
-| 5. Voice and assistant | Implemented and automated checks passed | Browser suite covers transcript review/insertion, unsupported-browser messaging, assistant behavior, and keyboard navigation. Real microphone behavior still needs a device check. |
+| 5. Voice and assistant | Implemented and automated checks passed | Browser suite covers transcript review/insertion, unsupported-browser messaging, assistant behavior, and keyboard navigation. The user reports voice input working; the browser and device were not recorded. |
 | 6. Cross-browser and 375px pass | Automated Chromium, Firefox, WebKit and 375px checks passed | GitHub Actions passed the browser suite and headed desktop clipboard job. WebKit was tested; a physical Safari device/browser was not available for a direct test. |
 | 7. Backup deployment | Live and checked | GitHub Pages is browser-only and deterministic; the Chrome checks passed without a server API. |
 | 8. Submission text blocks | Drafted | Six draft blocks are in `SUBMISSION_NOTES.md`. The team must verify team-specific facts and review before submitting. |
@@ -89,7 +89,7 @@ The expanded judge path passed in a fresh Chromium context against both live Pri
 | Team user-testing table and real inquiry counts | Team action | Record only sessions and inquiries that actually happened; current status is pending. |
 | Member-specific contribution claims | Team action | Verify each member's work and link to their actual commits before submission. |
 | All six form blocks reviewed by all three members | Team action | Drafts exist in `SUBMISSION_NOTES.md`; collect the real reviews before submission night. |
-| Direct Safari and real microphone checks | Device action | WebKit and simulated unsupported-voice checks passed; these do not replace a Safari device/browser and microphone check. |
+| Direct Safari and microphone coverage checks | Device action | WebKit and simulated unsupported-voice checks passed. Voice was reported working without a recorded device/browser; direct Safari remains unverified. |
 | Final submission | Team leader action | The team leader must confirm the official form and submit once for the team. |
 
 This checklist distinguishes the work completed in the repository from real-world evidence and final submission actions that only the team can verify. No private client inquiry was used; the email examples are synthetic.
@@ -101,3 +101,15 @@ The team is still completing the three human sessions required by Section 10. No
 ## Disclosures
 
 Codex assisted with implementation and testing. Team members should record only their actual contributions. SmolLM2-135M-Instruct is distributed under Apache 2.0; see the model license and source links in this repository. The application source is MIT licensed.
+
+## Sections 5–9: implementation and verification
+
+| Section | Delivered |
+| --- | --- |
+| 5. Voice and assistant | Speech recognition with recording status, live transcript, review and insertion. Unsupported browsers get a visible message. Permission denial and stalled start/stop return to review. Flag explanations, suggested wording, client questions and Coach Me are available in Analysis. The user reports voice works; the device and browser were not recorded. |
+| 6. Technical stack | Next.js 14 App Router, React, Tailwind and reusable UI components, with a server API and session-only draft storage. The primary uses local SmolLM2 and deterministic fallback. Optional Gemini structured JSON requires operator configuration and explicit per-request consent. The Pages backup runs browser-only rules. |
+| 7. Round 3 roadmap | The distinct Roadmap tab names the clarification wizard, scope comparison and client-ready export as planned functional additions. Section 7 requests names and descriptions for Round 2. |
+| 8. Responsible design | Human-review labels, exact-source evidence, editable user-added labels, explanations, email/phone masking toggle and privacy disclosures are visible. The primary reports masking counts and retains a notice after the toast. The backup keeps analysis in the browser. Automated accessibility checks cover selected states; full WCAG conformance has not been independently established. |
+| 9. Reliability | Input validation, exact quote checks, a bounded retry, deterministic fallback and visible warnings are implemented. Tests cover malformed responses, timeout, masking, voice errors and transcript recovery. Browser CI covers Chromium, Firefox, WebKit and a 375px viewport, including headed clipboard paste. Physical Safari remains unverified. |
+
+Run `npm test`, `npm run build` and `npm run test:browser` to repeat the automated checks. Speech recognition availability depends on the browser and its speech service. Avoid entering sensitive information because the original request remains visible in the workspace.
