@@ -74,7 +74,7 @@ export default function Home(){
   setError('');setRealityNote(note);setPrivacyNote('');setBusy(true);
   const publish=r=>apply(original,verifyAnalysis(r,original));
   if(staticBuild){publish(fallback(text));setAnalysisWarning('Browser-only build: deterministic analysis runs in this browser; request text is not sent anywhere.');setBusy(false);return}
-  if(mask){const m=maskPII(text);if(m.emails+m.phones){const parts=[];if(m.emails)parts.push(m.emails+' email address'+(m.emails===1?'':'es'));if(m.phones)parts.push(m.phones+' phone number'+(m.phones===1?'':'s'));const message=parts.join(' and ')+' masked before model processing.';setPrivacyNote(message);flash(message)}}
+  if(mask){const m=maskPII(text);if(m.emails+m.phones){const parts=[];if(m.emails)parts.push(m.emails+' email address'+(m.emails===1?'':'es'));if(m.phones)parts.push(m.phones+' phone number'+(m.phones===1?'':'s'));const message=parts.join(' and ')+' masked before model processing.';setPrivacyNote(message);flash(parts.join(' and ')+' masked before analysis.')}}
   const allowExternal=externalAvailable&&externalConsent;
   setExternalConsent(false);
   try{const r=await requestAnalysis({text,mask,externalConsent:allowExternal});publish(r);if(r.warning)flash(r.warning)}
