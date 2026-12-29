@@ -125,7 +125,7 @@ test('Round 3 judge path covers stakeholder responses, scope comparison and clie
   await page.getByRole('button', { name: /Prepare response link/i }).click();
   await expect.poll(() => page.evaluate(() => window.__briefReadyCopied)).toContain('#branswers=');
   const responseUrl = await page.evaluate(() => window.__briefReadyCopied);
-  await page.goto('./');
+  await page.getByRole('button', { name: /Return to project workspace/i }).click();
   await expect(page.getByRole('heading', { name: 'Clarify, compare and deliver' })).toBeVisible();
   await page.getByLabel('Paste the response link returned by a stakeholder').fill(responseUrl);
   await page.getByRole('button', { name: /Import response/i }).click();
@@ -152,6 +152,6 @@ test('Round 3 judge path covers stakeholder responses, scope comparison and clie
   const stream = await download.createReadStream();
   let html = '';
   for await (const chunk of stream) html += chunk.toString();
-  expect(html).toContain('Project Summary');
+  expect(html).toContain('Project Brief — Quick Summary');
   expect(html).not.toContain('PRIVATE TEAM NOTE');
 });
