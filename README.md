@@ -24,15 +24,21 @@ On Windows, Firefox is omitted by default because its Playwright profile may fai
 
 To run workspace checks against a deployment, set `BRIEFREADY_TEST_URL` to its base URL. Workspace tests mock analysis responses to isolate interface behavior; the Section 11 deployment checks below exercise the real primary API and browser-only backup.
 
-## Section 15(6): Three improvements
+## Round 3: Three functional improvements
 
-The three improvements named in Round 1 are delivered in Round 2. The next three improvements planned for Round 3 are:
+The three improvements named in Round 1 were delivered in Round 2. The following Round 3 commitments are now implemented in the application workspace:
 
-1. **Multi-Stakeholder Clarification Wizard:** role-specific questions, shareable questionnaires, tracked answers, and brief updates from confirmed responses.
-2. **Scope Comparison & Change Detection:** compare request versions, highlight additions and removals, flag contradictions and new ambiguity, and keep change history.
-3. **Client-Ready Brief Export:** formal, summary, or detailed exports with next steps, client approval checks, and control over internal notes.
+1. **Multi-Stakeholder Clarification Wizard:** role-specific question sets for client/decision maker, designer, developer/technical owner, and content owner. Create a separate shareable link per role; the original request is not embedded in the link. Stakeholders submit answers through the link. The project owner imports the response link, reviews each answer, accepts or rejects it, and adds accepted answers to the editable brief as stakeholder-confirmed user content. Answers are stored in this browser tab's sessionStorage.
+2. **Scope Comparison & Change Detection:** compare a revised request against the original or a previous saved revision. The tool displays verbatim added and removed statements, possible scope expansions, vague wording, and heuristic conflicts for page count, budget, and deadline. A version history records saved revisions. These are review prompts, not automatic legal or semantic conclusions; a human must resolve each warning.
+3. **Client-Ready Brief Export:** generate a standalone HTML file or open a print-ready document and choose Save as PDF. Templates include formal proposal, quick summary, and detailed specification, with current brief lines, open decisions, checklist, client questions, next steps, and approval checkboxes. Internal notes are excluded unless explicitly included.
 
-These are planned Round 3 features, not part of this release.
+The three tools are integrated below the existing brief workspace. Their working state is kept in browser sessionStorage. The stakeholder response links carry questionnaire content in the URL fragment; do not put confidential source messages or sensitive information in questionnaire answers. The export is a draft and requires review before client delivery.
+
+### Round 3 implementation notes
+- The comparison engine is deterministic and line-based. It flags likely scope expansion and selected field conflicts; it does not claim complete semantic understanding.
+- Stakeholder answers remain separate from extracted source evidence and only enter the brief after explicit owner acceptance.
+- PDF export uses the browser's print dialog (Print / Save as PDF); HTML is downloaded directly.
+
 
 ## Privacy and model
 
