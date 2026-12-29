@@ -140,7 +140,7 @@ test('Round 3 judge path covers stakeholder responses, scope comparison and clie
   await revised.fill('Build a 12-page website with a payment integration.');
   await page.getByRole('button', { name: /Compare versions/i }).click();
   await expect(page.getByText('Added in revised request')).toBeVisible();
-  await expect(page.getByText(/12-page website/)).toBeVisible();
+  await expect(page.locator('.r3-added').filter({ hasText: '12-page website' })).toBeVisible();
   await expect(page.getByText(/Page count/)).toBeVisible();
 
   // Export: generate a summary HTML file without private internal notes by default.
