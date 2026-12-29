@@ -34,7 +34,7 @@ Primary request text is processed by the BriefReady server. It is sent to Gemini
 
 ## Section 11: Example test cases
 
-All four supplied cases and two additional synthetic messy inputs were checked against the live primary API. The API used the local model for each request, returned HTTP 200, and every Confirmed and Unclear quote appeared verbatim in the input. Empty, whitespace-only and over-10,000-character requests returned HTTP 400.
+Run `npm run check:deployment -- https://briefready-one-nu.vercel.app/` to repeat the deployment acceptance check. On 2026-12-29 it checked all four supplied cases and two additional synthetic messy inputs against the live Primary API. The API used the local model for each request, returned HTTP 200, and every Confirmed and Unclear quote appeared verbatim in the input. Empty, whitespace-only and over-10,000-character requests returned HTTP 400.
 
 | Case | Primary result (Confirmed / Unclear / Missing) | Backup UI result | Evidence check |
 | --- | --- | --- | --- |
@@ -62,7 +62,31 @@ Live Chrome checks at 375px found no horizontal overflow on either site. Copy su
 | 7. Backup deployment | Live and checked | GitHub Pages is browser-only and deterministic; the Chrome checks passed without a server API. |
 | 8. Submission text blocks | Drafted | Six draft blocks are in `SUBMISSION_NOTES.md`. The team must verify team-specific facts and review before submitting. |
 
+The priority record and evidence write-up are complete. The app checks and roadmap are delivered. The team-session evidence is intentionally not fabricated; the team said those sessions are still underway. The six form blocks are drafted, with member review and team-specific facts left for the team to verify.
+
 On 2026-12-28, GitHub Actions run #11 on commit `c0abc4c` passed the Round 2 test workflow, including unit tests, build and headed clipboard checks. Publish run #32 on the same commit passed the GitHub Pages build and deployment. Earlier run #8 on `85f6271` passed the Chromium, Firefox, WebKit and 375px browser matrix. The primary and backup URLs above were also checked live.
+
+## Section 13: Judge's 60-second script
+
+`npm run test:judge` runs the repeatable browser path in `tests/judge-script.spec.mjs`. It opens a fresh Playwright browser context, verifies the prefilled workflow, analysis, source highlight, evidence badge, user-added-line handling, copy and session persistence, Roadmap, Reality Check with a synthetic email, 375px overflow, and visible unsupported-voice behavior. The configured browser projects cover Chromium, Firefox, WebKit and a 375px viewport. These checks do not establish physical Safari or microphone support. The deployment API cases can be run with `npm run check:deployment -- https://briefready-one-nu.vercel.app`.
+
+The earlier core judge path passed against both live Primary and Backup in a fresh automation context on 2026-12-29. This commit extends the judge test to cover the in-app Sections 11–14 verification panel; that expanded path passed locally in Chromium and is rerun against both deployments after publication. It uses synthetic requests. This is deployment smoke testing, not a human team session or a claim that every browser's private-browsing mode was manually checked.
+
+## Section 14: Submission checklist
+
+| Submission item | Status | Evidence or remaining team action |
+| --- | --- | --- |
+| Primary, backup and public repository links | Complete | Listed above. |
+| Core workflow, no login wall, public README and licence | Complete | Live app and public repo checked. |
+| Sections 11–13 test evidence and judge path | Automated code checks passed; final deployment rerun follows publication | Deployment acceptance script and Playwright judge script are in the repo; see Sections 11 and 13. |
+| Round 2 project PDF | Updated | `BriefReady-Round-2.pdf` is included in the repository and records the local model, rule fallback, exact Round 1-to-Round 2/3 note, actual test evidence, and limitations. |
+| Team user-testing table and real inquiry counts | Team action | Record only sessions and inquiries that actually happened; current status is pending. |
+| Member-specific contribution claims | Team action | Verify each member's work and link to their actual commits before submission. |
+| All six form blocks reviewed by all three members | Team action | Drafts exist in `SUBMISSION_NOTES.md`; collect the real reviews before submission night. |
+| Direct Safari and real microphone checks | Device action | WebKit and simulated unsupported-voice checks passed; these do not replace a Safari device/browser and microphone check. |
+| Final submission | Team leader action | The team leader must confirm the official form and submit once for the team. |
+
+This checklist distinguishes the work completed in the repository from real-world evidence and final submission actions that only the team can verify. No private client inquiry was used; the email examples are synthetic.
 
 ## User-testing status
 

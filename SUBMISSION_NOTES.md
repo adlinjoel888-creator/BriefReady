@@ -4,10 +4,10 @@
 
 ## 1. Working project links
 
-- Primary: https://briefready-one-nu.vercel.app/ — opened in the current browser. The prefilled sample was analyzed and showed 100% evidence coverage (3/3 confirmed quotes).
-- Backup: https://adlinjoel888-creator.github.io/BriefReady/ — opened in the current browser; this is the browser-only deterministic build and does not send request text to a server.
+- Primary: https://briefready-one-nu.vercel.app/ — the fresh-context Chromium judge path passed on 2026-12-29. The deployment API acceptance script also passed all six synthetic cases with verbatim quotes and rejected empty/oversized input.
+- Backup: https://adlinjoel888-creator.github.io/BriefReady/ — the fresh-context Chromium judge path passed on 2026-12-29; this is the browser-only deterministic build and does not send request text to a server.
 
-Private/incognito access, a second device, and the complete judge script have not been verified for this final deployment. Check those before claiming them in the submission.
+No login was required in the tested browser contexts. They were isolated automation contexts, not a manual private/incognito browser session or a second physical device. Do not claim those manual checks.
 
 ## 2. Source-code repository
 
@@ -32,7 +32,7 @@ The repository is public and includes an MIT licence. Confirm the final branch/c
 - Evidence-coverage display that counts only tool-extracted confirmed quotes found in the original source; user-added or changed brief lines are excluded.
 - In-app Round 3 roadmap.
 
-**Validation caveat:** Feature presence in source code is not the same as a passed deployed test. Run the official examples, the additional messy email, copy checks, mobile checks and browser checks against the final primary and backup URLs before claiming they passed.
+**Validation record:** Section 11's four supplied examples and two synthetic messy inputs passed against the live Primary API; all Confirmed and Unclear quotes matched their inputs. The Playwright judge path passed against both current live URLs in Chromium. The script checks a 375px viewport, quote highlighting, edits, copy, Reality Check, the Roadmap and the Sections 11–14 verification panel. Direct Safari and real microphone behavior are still device checks. The required genuinely messy real email was not provided; no private client data was used.
 
 ## 4. Technology and implementation details
 
@@ -66,3 +66,10 @@ These are planned functional additions, not cosmetic changes. They are roadmap c
 - Primary and backup incognito checks: [record date, device/browser and result]
 - AI/tool disclosure: Codex assisted with implementation, testing and deployment. Add any other tools used by the team and disclose any reused templates or assets accurately.
 - Team contributions: [list each member's specific work and link it to verifiable commits/features; do not infer contributions from GitHub authorship alone]
+
+## Sections 11–14 validation status (2026-12-29)
+
+- Section 11: six synthetic deployment cases passed on Primary. TC1–TC4 and the synthetic email also passed in the Backup UI; all source quotes were verified. Empty, whitespace-only and over-10,000-character requests were rejected by Primary.
+- Section 12: priorities and evidence record are in the README and in the app's Roadmap verification panel. Team sessions remain in progress; six submission blocks are drafted and need team review.
+- Section 13: `tests/judge-script.spec.mjs` passed locally and against Primary and Backup in Chromium. CI runs the configured Chromium, Firefox, WebKit and 375px project matrix after this commit.
+- Section 14: `BriefReady-Round-2.pdf` is updated and included in the repo. Team observations, counts, contributions, three-member review, physical Safari and microphone checks remain unverified team/device actions.
