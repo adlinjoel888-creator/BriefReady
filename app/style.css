@@ -70,3 +70,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   .copyControls{width:100%}
   .assistantActions .ghost{white-space:normal}
 }
+.sourceText:focus-visible{outline:3px solid #236044;outline-offset:3px}
+@media(max-width:760px){
+  .sourceText{max-height:260px;overflow:auto}
+  .chip,.textBtn{min-height:36px}
+  .checkRow input:not([type=checkbox]),.editRow input{min-width:0;width:100%}
+  .source,.result{min-width:0}
+}
