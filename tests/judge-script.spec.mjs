@@ -52,6 +52,7 @@ test('60-second judge script works in an isolated browser session',async({page,c
   // 7. Risk summary and all three Round 3 roadmap commitments are visible.
   await expect(page.getByText('RISK REDUCTION SUMMARY')).toBeVisible();
   await page.getByRole('tab',{name:'Roadmap'}).click();
+  await expect(page.getByRole('heading',{name:'Section 15(6): Three improvements'})).toBeVisible();
   for(const feature of ['Multi-Stakeholder Clarification Wizard','Scope Comparison & Change Detection','Client-Ready Brief Export'])
     await expect(page.getByRole('heading',{name:feature})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Round 2 verification record'})).toBeVisible();
@@ -98,4 +99,26 @@ test('60-second judge script works in an isolated browser session',async({page,c
   await page.getByRole('button',{name:/Copy full brief/}).click();
   await expect(page.getByText('Copied to clipboard.')).toBeVisible();
   await expect.poll(()=>page.evaluate(()=>window.__briefReadyCopied)).toMatch(/DRAFT BRIEF/);
+});
+
+test('Round 3 tools complete wizard, scope comparison and export workflows', async ({ page }) => {
+  await page.goto('./');
+  const tools = page.getByRole('region', { name: 'Round 3 tools' });
+  await expect(tools).toBeVisible();
+  await tools.getByRole('button', { name: 'Share or copy questionnaire' }).click();
+  await tools.getByLabel('What outcome matters most?').fill('Book more appointments');
+  await tools.getByRole('button', { name: 'Add answered items to brief' }).click();
+  await expect(page.getByLabel(/Brief line/).last()).toHaveValue('Client confirmed: Book more appointments');
+
+  await tools.getByText('Scope Comparison & Change Detection').click();
+  await tools.getByPlaceholder('Paste revised client request').fill('Build a website. Maybe launch quickly. Exclude a contact form.');
+  await expect(tools.getByText('Maybe launch quickly.').first()).toBeVisible();
+  await expect(tools.getByText(/Conflicting “include” and “exclude”/)).toBeVisible();
+
+  await tools.getByText('Client-Ready Brief Export').click();
+  await tools.getByLabel('Template').selectOption('detailed');
+  const downloadPromise = page.waitForEvent('download');
+  await tools.getByRole('button', { name: 'Download client brief (HTML)' }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/\.html$/);
 });
