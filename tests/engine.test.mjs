@@ -52,3 +52,9 @@ test('approximate budgets are shown as unclear',()=>{
   assert.ok(r.unclear.some(x=>x.quote==='around 5000 dollars'));
   assert.ok(r.missing.some(x=>x.label==='Budget'));
 });
+
+test('Indian lakh shorthand is preserved as a complete approximate budget quote',()=>{
+  const r=fallback('Budget is roughly ₹1.2L. We need the store before Diwali.');
+  assert.ok(r.unclear.some(x=>/roughly ₹1\.2L/i.test(x.quote)));
+  assert.ok(r.missing.some(x=>x.label==='Budget'));
+});
