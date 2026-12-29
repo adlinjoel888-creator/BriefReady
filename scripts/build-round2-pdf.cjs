@@ -79,7 +79,7 @@ para('Email addresses and phone numbers are masked before local model processing
 heading('What Changed From the Round 1 Plan');
 para('The planned React + Vite frontend and Node/Express backend were consolidated into Next.js 14 to reduce integration overhead during the build window. The planned three-stage analysis remains the design. Click-to-highlight evidence, PII masking and question-priority filtering are present in Round 2.');
 para('The three improvements named in Round 1 are delivered in Round 2. The Round 3 commitments below are the next tier of value.');
-heading('Round 3 commitments');
+heading('Section 15(6): Three improvements');
 para('Multi-Stakeholder Clarification Wizard: role-specific questions, shareable questionnaires and tracked answers. Scope Comparison & Change Detection: request-version diffs, new ambiguity and contradiction flags, and change history. Client-Ready Brief Export: formal, summary and detailed export templates with next steps and approval checks. These are planned functional additions, not Round 2 features.');
 
 doc.addPage();
