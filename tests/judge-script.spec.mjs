@@ -52,6 +52,7 @@ test('60-second judge script works in an isolated browser session',async({page,c
   // 7. Risk summary and all three Round 3 roadmap commitments are visible.
   await expect(page.getByText('RISK REDUCTION SUMMARY')).toBeVisible();
   await page.getByRole('tab',{name:'Roadmap'}).click();
+  await expect(page.getByRole('heading',{name:'Section 15(6): Three improvements'})).toBeVisible();
   for(const feature of ['Multi-Stakeholder Clarification Wizard','Scope Comparison & Change Detection','Client-Ready Brief Export'])
     await expect(page.getByRole('heading',{name:feature})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Round 2 verification record'})).toBeVisible();
