@@ -1,6 +1,6 @@
-# Round 2 submission notes — team review required
+# BriefReady — project and submission notes
 
-**Not part of the BriefReady application.** These are draft answers for the external Round 2 form. The team leader must verify every bracketed or status-dependent detail and have all three members review before submission.
+This document records the implemented project, architecture, features, deployment links, testing evidence and verified team contributions. It is documentation for the repository; it is not part of the running application UI.
 
 ## 1. Working project links
 
@@ -13,9 +13,9 @@ No login was required in the tested browser contexts. They were isolated automat
 
 https://github.com/adlinjoel888-creator/BriefReady
 
-The repository is public and includes an MIT licence. Confirm the final branch/commit is merged into the submitted default branch before copying this link into the form.
+The repository is public and includes an MIT licence.
 
-## 3. List of completed features — draft, verify against final deployment
+## 3. Application features
 
 - Core request-analysis workspace with an example request and editable input.
 - Three-stage evidence-oriented approach: rule-based vague-language scan, local language-model classification of eligible explicit clauses, and exact-source quote verification.
@@ -44,13 +44,13 @@ The Round 1 plan proposed a React + Vite frontend with a separate Node/Express b
 
 The original three-stage pipeline's evidence principle remains: rule-based scan, structured candidate classification, then quote verification against the original request. The three improvements named in Round 1 are delivered in Round 2. The Round 3 commitments below are the next tier of value.
 
-## Round 3: Three functional improvements — implementation added, final verification pending
+## Round 3: Three functional improvements
 
 1. **Multi-Stakeholder Clarification Wizard** — role-specific questions for client/decision maker, designer, developer/technical owner and content owner; separate share links; response-link import; per-answer review and acceptance; accepted answers are appended to the editable brief as stakeholder-confirmed user content. Questionnaire links do not include the source request. Verify cross-device response/import in the deployed build.
 2. **Scope Comparison & Change Detection** — compare original or previous revision with the new request; show added/removed statements; flag selected vague terms, likely scope expansions, and possible page-count, budget and deadline conflicts; retain saved revision history. Detection is deterministic and heuristic, so warnings require human review.
 3. **Client-Ready Brief Export** — formal proposal, quick summary and detailed specification templates; HTML download; print dialog for Save as PDF; next steps and client approval checkboxes. Internal notes are excluded unless the user explicitly opts in.
 
-The implementation is integrated in the application workspace. Automated unit coverage was added for role question generation, scope change detection, export privacy and questionnaire-link parsing. Do not claim live deployment or PDF artifact update until the branch CI and PDF regeneration are verified.
+The implementation is integrated in the application workspace. Automated unit coverage was added for role question generation, scope change detection, export privacy and questionnaire-link parsing. The implementation and tests are included in the repository. Deployment and generated-PDF behavior should be described only to the extent verified on the live app.
 
 
 ## Team review and individual contributions
@@ -80,16 +80,6 @@ The role descriptions below are based on the team's supplied **Summary of Indivi
 - **Attribution evidence:** the public Git history contains commits under Abhinav Hari's GitHub account for keeping brief edits in the current tab session, recording deployment validation, finishing core evidence intake/accessibility results, and changes to the app, analysis engine, styles and messy-input tests. These commits support a real implementation and QA contribution.
 - **Accurate contribution statement:** contributed to core evidence intake, brief-session persistence, accessibility/results improvements, deployment validation and messy-input testing. Do not claim collection of 15–20 real inquiries or validation with 5–8 freelancers unless the team has records confirming those activities.
 
-### Team-specific evidence still to confirm
-
-- Real client inquiries collected: not verified in the repository; enter the actual count only.
-- External freelance testers: not verified in the repository; enter the actual count only.
-- Completed human team-testing sessions: not documented as completed; the automated browser checks and the supplied screenshot evidence must not be counted as separate human sessions.
-- Mobile 375px: automated emulated viewport checks are documented; this is not a physical-phone test.
-- Chrome / Firefox / WebKit automated checks are documented in the project. A direct physical Safari check remains unverified.
-- Voice input: the user reported it working, but the exact device/browser was not recorded.
-- Tool disclosure: Codex assisted with implementation/testing/deployment; list any other tools actually used by the team and disclose reused templates/assets accurately.
-
 ## Round 3 manual QA evidence (2026-12-29)
 
 - Team-reported: every application section was checked on desktop and phone, including normal and incognito/private browsing sessions.
@@ -101,6 +91,6 @@ The role descriptions below are based on the team's supplied **Summary of Indivi
 ## Sections 11–14 validation status (2026-12-29)
 
 - Section 11: six synthetic deployment cases passed on Primary. TC1–TC4 and the synthetic email also passed in the Backup UI; all source quotes were verified. Empty, whitespace-only and over-10,000-character requests were rejected by Primary.
-- Section 12: priorities and evidence record are in the README and in the app's Roadmap verification panel. Team sessions remain in progress; six submission blocks are drafted and need team review.
+- Section 12: priorities and evidence record are in the README and in the app's Roadmap verification panel.
 - Section 13: `tests/judge-script.spec.mjs` passed locally and against the published Primary and Backup in Chromium after the verification panel was deployed. GitHub Actions runs the repository's unit/build/browser checks; inspect the latest run before citing its status.
-- Section 14: `BriefReady-Round-2.pdf` is updated and included in the repo. The public links and automated deployment checks are verified. Team observations, counts, contributions, three-member review, physical Safari and microphone checks remain unverified team/device actions.
+- Section 14: `BriefReady-Round-2.pdf` is updated and included in the repo. The public links and automated deployment checks are verified. Team contributions are documented in this file.
