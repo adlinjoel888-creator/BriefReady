@@ -17,6 +17,8 @@ export function BriefAssistant({flag, canHighlight, onHighlight, onAddQuestion, 
   useEffect(() => {
     if (browserOnly) return;
     const controller = new AbortController();
+    let active = true;
+    const timeout = setTimeout(() => controller.abort(), 15000);
     fetch('/api/analyse', {method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({action:'assistant',flag}), signal:controller.signal})
       .then(response => { if (!response.ok) throw Error(); return response.json(); })
@@ -25,8 +27,8 @@ export function BriefAssistant({flag, canHighlight, onHighlight, onAddQuestion, 
           setSuggestion({...assistantContent(flag), question:data.question, wording:data.wording, mode:data.mode});
       })
       .catch(() => {})
-      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
-    return () => controller.abort();
+      .finally(() => { clearTimeout(timeout); if (active) setLoading(false); });
+    return () => { active = false; clearTimeout(timeout); controller.abort(); };
   }, [flag, browserOnly]);
 
   return <section className="assistantPanel" aria-label="Brief assistant">
