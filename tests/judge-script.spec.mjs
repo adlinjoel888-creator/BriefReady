@@ -88,3 +88,58 @@ test('60-second judge script works in an isolated browser session',async({page,c
   await expect(page.getByText('Copied to clipboard.')).toBeVisible();
   await expect.poll(()=>page.evaluate(()=>window.__briefReadyCopied)).toMatch(/DRAFT BRIEF/);
 });
+
+
+test('Round 3 judge path covers stakeholder responses, scope comparison and client export', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__briefReadyCopied = '';
+    const original = navigator.clipboard?.writeText?.bind(navigator.clipboard);
+    if (original) navigator.clipboard.writeText = async value => {
+      window.__briefReadyCopied = value;
+      try { await original(value); } catch {}
+    };
+  });
+  await installDeterministicAPI(page);
+  await page.goto('./');
+  await expect(page.locator('main')).toHaveAttribute('data-ready', 'true');
+
+  // Stakeholder flow: create a role link, submit an answer, import and accept it.
+  await page.getByRole('heading', { name: 'Clarify, compare and deliver' }).scrollIntoViewIfNeeded();
+  await page.getByRole('button', { name: 'Copy share link' }).first().click();
+  await expect.poll(() => page.evaluate(() => window.__briefReadyCopied)).toContain('#brq=');
+  const shareUrl = await page.evaluate(() => window.__briefReadyCopied);
+  await page.goto(shareUrl);
+  await expect(page.getByRole('heading', { name: /questionnaire/i })).toBeVisible();
+  await page.locator('.r3-respondent textarea').first().fill('The client approves the proposed direction.');
+  await page.getByRole('button', { name: /Prepare response link/i }).click();
+  await expect.poll(() => page.evaluate(() => window.__briefReadyCopied)).toContain('#branswers=');
+  const responseUrl = await page.evaluate(() => window.__briefReadyCopied);
+  await page.goto('./');
+  await expect(page.getByRole('heading', { name: 'Clarify, compare and deliver' })).toBeVisible();
+  await page.getByLabel('Paste the response link returned by a stakeholder').fill(responseUrl);
+  await page.getByRole('button', { name: /Import response/i }).click();
+  await expect(page.getByText('Needs review').first()).toBeVisible();
+  await page.locator('.r3-answer').first().getByRole('checkbox', { name: 'Accept' }).check();
+  await page.getByRole('button', { name: /Add accepted answers to brief/i }).click();
+  await expect(page.getByText(/stakeholder-confirmed; human reviewed/i)).toBeVisible();
+
+  // Scope comparison: detect a new requirement and page-count conflict.
+  const revised = page.getByLabel('Revised client request');
+  await revised.fill('Build a 12-page website with a payment integration.');
+  await page.getByRole('button', { name: /Compare versions/i }).click();
+  await expect(page.getByText('Added in revised request')).toBeVisible();
+  await expect(page.getByText(/12-page website/)).toBeVisible();
+  await expect(page.getByText(/Page count/)).toBeVisible();
+
+  // Export: generate a summary HTML file without private internal notes by default.
+  await page.getByLabel('Document template').selectOption('summary');
+  await page.getByLabel('Internal notes (not included by default)').fill('PRIVATE TEAM NOTE');
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', { name: /Download HTML/i }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  let html = '';
+  for await (const chunk of stream) html += chunk.toString();
+  expect(html).toContain('Project Summary');
+  expect(html).not.toContain('PRIVATE TEAM NOTE');
+});
