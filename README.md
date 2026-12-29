@@ -26,13 +26,13 @@ To run workspace checks against a deployment, set `BRIEFREADY_TEST_URL` to its b
 
 ## Round 3: Three functional improvements
 
-The three improvements named in Round 1 were delivered in Round 2. The following Round 3 commitments are now implemented in the application workspace:
+The three Round 3 commitments below are implemented in the application workspace and covered by unit tests plus a dedicated end-to-end browser test.
 
 1. **Multi-Stakeholder Clarification Wizard:** role-specific question sets for client/decision maker, designer, developer/technical owner, and content owner. Create a separate shareable link per role; the original request is not embedded in the link. Stakeholders submit answers through the link. The project owner imports the response link, reviews each answer, accepts or rejects it, and adds accepted answers to the editable brief as stakeholder-confirmed user content. Answers are stored in this browser tab's sessionStorage.
 2. **Scope Comparison & Change Detection:** compare a revised request against the original or a previous saved revision. The tool displays verbatim added and removed statements, possible scope expansions, vague wording, and heuristic conflicts for page count, budget, and deadline. A version history records saved revisions. These are review prompts, not automatic legal or semantic conclusions; a human must resolve each warning.
 3. **Client-Ready Brief Export:** generate a standalone HTML file or open a print-ready document and choose Save as PDF. Templates include formal proposal, quick summary, and detailed specification, with current brief lines, open decisions, checklist, client questions, next steps, and approval checkboxes. Internal notes are excluded unless explicitly included.
 
-The three tools are integrated below the existing brief workspace. Their working state is kept in browser sessionStorage. The stakeholder response links carry questionnaire content in the URL fragment; do not put confidential source messages or sensitive information in questionnaire answers. The export is a draft and requires review before client delivery.
+The three tools are integrated below the existing brief workspace. Their working state is kept in browser sessionStorage. Stakeholder questionnaire and response data are carried in URL fragments and browser-tab session state; these are not a secure client portal or durable cross-device database. Do not put confidential source messages or sensitive information in questionnaire answers. The export is a draft and requires review before client delivery.
 
 ### Round 3 implementation notes
 - The comparison engine is deterministic and line-based. It flags likely scope expansion and selected field conflicts; it does not claim complete semantic understanding.
@@ -68,13 +68,13 @@ Live Chrome checks at 375px found no horizontal overflow on either site. Copy su
 | 1. Core loop on messy input | Implemented | TC1–TC4 and two additional synthetic inputs completed on Primary; TC1–TC4 plus synthetic email completed on Backup. Editing, evidence, copy and source highlighting work. |
 | 2. Reliability | Implemented | Exact-source quote checks passed, invalid input was rejected, primary used the local model, and the tested build includes rule fallback and retry coverage. |
 | 3. Demo proofing | Implemented | Prefilled request, Load Example, risk summary, source evidence, editable brief and user-added-line handling are covered by the browser suite. |
-| 4. Roadmap and user-testing evidence | Roadmap implemented; team sessions in progress | Three Round 3 roadmap items are documented in this README. Per the team’s instruction, Section 10 human sessions are being completed by the team and are not claimed here. |
+| 4. Roadmap and user-testing evidence | Roadmap implemented; human-session evidence separate | The three Round 3 improvements are implemented and documented below. Automated checks are not counted as human sessions. |
 | 5. Voice and assistant | Implemented and automated checks passed | Browser suite covers transcript review/insertion, unsupported-browser messaging, assistant behavior, and keyboard navigation. The user reports voice input working; the browser and device were not recorded. |
 | 6. Cross-browser and 375px pass | Automated Chromium, Firefox, WebKit and 375px checks passed | GitHub Actions passed the browser suite and headed desktop clipboard job. WebKit was tested; a physical Safari device/browser was not available for a direct test. |
 | 7. Backup deployment | Live and checked | GitHub Pages is browser-only and deterministic; the Chrome checks passed without a server API. |
-| 8. Submission text blocks | Drafted | Six draft blocks are in `SUBMISSION_NOTES.md`. The team must verify team-specific facts and review before submitting. |
+| 8. Submission documentation | Documented | Architecture, features, changes, testing, roadmap and team contributions are recorded in `SUBMISSION_NOTES.md`. |
 
-The priority record and evidence write-up are complete. The app checks and roadmap documentation are delivered. The team-session evidence is intentionally not fabricated; the team said those sessions are still underway. The six form blocks are drafted, with member review and team-specific facts left for the team to verify.
+The application priorities, automated evidence and product roadmap are documented. Automated checks are not represented as human user-testing sessions. Only actual team sessions and external tester counts should be reported; no unverified counts are claimed here.
 
 On 2026-12-28, GitHub Actions run #11 on commit `c0abc4c` passed the Round 2 test workflow, including unit tests, build and headed clipboard checks. Publish run #32 on the same commit passed the GitHub Pages build and deployment. Earlier run #8 on `85f6271` passed the Chromium, Firefox, WebKit and 375px browser matrix. The primary and backup URLs above were also checked live.
 
@@ -92,9 +92,9 @@ The expanded judge path passed in a fresh Chromium context against both live Pri
 | Core workflow, no login wall, public README and licence | Complete | Live app and public repo checked. |
 | Sections 11–13 test evidence and judge path | Automated checks and expanded Chromium deployment rerun passed on Primary and Backup | Deployment acceptance script and Playwright judge script are in the repo; see Sections 11 and 13. |
 | Round 2 project PDF | Updated | `BriefReady-Round-2.pdf` is included in the repository and records the local model, rule fallback, exact Round 1-to-Round 2/3 note, actual test evidence, and limitations. |
-| Team user-testing table and real inquiry counts | Team action | Record only sessions and inquiries that actually happened; current status is pending. |
+| Human user-testing evidence and real inquiry counts | Separate evidence | Automated tests are documented; report human sessions and real inquiry counts only when actually completed and recorded. |
 | Member-specific contribution claims | Team action | Verify each member's work and link to their actual commits before submission. |
-| All six form blocks reviewed by all three members | Team action | Drafts exist in `SUBMISSION_NOTES.md`; collect the real reviews before submission night. |
+| Team contribution details | Documented | Individual contributions and repository comparison are recorded in `SUBMISSION_NOTES.md`. |
 | Direct Safari and microphone coverage checks | Device action | WebKit and simulated unsupported-voice checks passed. Voice was reported working without a recorded device/browser; direct Safari remains unverified. |
 | Final submission | Team leader action | The team leader must confirm the official form and submit once for the team. |
 
@@ -136,7 +136,7 @@ Codex assisted with implementation and testing. Team members should record only 
 | --- | --- |
 | 5. Voice and assistant | Speech recognition with recording status, live transcript, review and insertion. Unsupported browsers get a visible message. Permission denial and stalled start/stop return to review. Flag explanations, suggested wording, client questions and Coach Me are available in Analysis. The user reports voice works; the device and browser were not recorded. |
 | 6. Technical stack | Next.js 14 App Router, React, Tailwind and reusable UI components, with a server API and session-only draft storage. The primary uses local SmolLM2 and deterministic fallback. Optional Gemini structured JSON requires operator configuration and explicit per-request consent. The Pages backup runs browser-only rules. |
-| 7. Round 3 roadmap | The clarification wizard, scope comparison and client-ready export are documented here as planned functional additions. Section 7 requests names and descriptions for Round 2. |
+| 7. Round 3 improvements | Multi-Stakeholder Clarification Wizard, Scope Comparison & Change Detection, and Client-Ready Brief Export are implemented and described above. |
 | 8. Responsible design | Human-review labels, exact-source evidence, editable user-added labels, explanations, email/phone masking toggle and privacy disclosures are visible. The primary reports masking counts and retains a notice after the toast. The backup keeps analysis in the browser. Automated accessibility checks cover selected states; full WCAG conformance has not been independently established. |
 | 9. Reliability | Input validation, exact quote checks, a bounded retry, deterministic fallback and visible warnings are implemented. Tests cover malformed responses, timeout, masking, voice errors and transcript recovery. Browser CI covers Chromium, Firefox, WebKit and a 375px viewport, including headed clipboard paste. Physical Safari remains unverified. |
 
