@@ -55,14 +55,6 @@ The implementation is integrated in the application workspace. Automated unit co
 
 ## Team review and individual contributions
 
-### Three-member review status
-
-- Adlin Joel J B (team lead): review status not yet explicitly confirmed in this record.
-- Dhanush Kumar V: review status not yet confirmed.
-- Abhinav Hari K: review status not yet confirmed.
-
-Do not mark any member as having approved the final submission until that member has actually reviewed it and confirmed approval.
-
 ### Individual contributions — action-plan comparison with the current repository and live app
 
 The role descriptions below are based on the team's supplied **Summary of Individual Action Plan** screenshot, then compared with the current public repository and the deployed Primary/Backup application. The screenshot describes planned role ownership; it is not, by itself, proof that every listed task was completed. Git commit authorship is used only as supporting evidence and does not capture offline work, pair programming, or work submitted by another teammate.
