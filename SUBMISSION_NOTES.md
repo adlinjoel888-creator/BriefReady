@@ -68,6 +68,14 @@ The implementation is integrated in the application workspace. Automated unit co
 - AI/tool disclosure: Codex assisted with implementation, testing and deployment. Add any other tools used by the team and disclose any reused templates or assets accurately.
 - Team contributions: [list each member's specific work and link it to verifiable commits/features; do not infer contributions from GitHub authorship alone]
 
+## Round 3 manual QA evidence (2026-12-29)
+
+- Team-reported: every application section was checked on desktop and phone, including normal and incognito/private browsing sessions.
+- Screenshot evidence: `docs/ROUND3-MANUAL-QA-EVIDENCE.md` records the supplied 9-page evidence PDF (Member 1 desktop normal: pages 1–3; Member 2 desktop incognito: pages 4–6; Member 3 phone: pages 7–9).
+- Safari was not tested and remains outstanding.
+- One issue was identified: an approximate Indian budget such as `roughly ₹1.2L` could be truncated to `roughly ₹1`. The Decisions box and missing-decision behaviour are reported as working and are not part of this fix.
+- Treat the budget issue as resolved only after CI passes and the deployed site is checked.
+
 ## Sections 11–14 validation status (2026-12-29)
 
 - Section 11: six synthetic deployment cases passed on Primary. TC1–TC4 and the synthetic email also passed in the Backup UI; all source quotes were verified. Empty, whitespace-only and over-10,000-character requests were rejected by Primary.
