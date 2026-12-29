@@ -124,7 +124,8 @@ test('Round 3 judge path covers stakeholder responses, scope comparison and clie
   await expect(page.getByText('Needs review').first()).toBeVisible();
   await page.locator('.r3-answer').first().getByRole('checkbox', { name: 'Accept' }).check();
   await page.getByRole('button', { name: /Add accepted answers to brief/i }).click();
-  await expect(page.getByText(/stakeholder-confirmed; human reviewed/i)).toBeVisible();
+  await expect(page.getByRole('status')).toContainText(/1 reviewed answer\(s\) added to the brief/i);
+  await expect(page.locator('input').filter({ hasValue: /Client \/ decision maker —/ })).toHaveCount(1);
 
   // Scope comparison: detect a new requirement and page-count conflict.
   const revised = page.getByLabel('Revised client request');
