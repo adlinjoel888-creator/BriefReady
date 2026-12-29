@@ -93,7 +93,7 @@ The expanded judge path passed in a fresh Chromium context against both live Pri
 | Sections 11–13 test evidence and judge path | Automated checks and expanded Chromium deployment rerun passed on Primary and Backup | Deployment acceptance script and Playwright judge script are in the repo; see Sections 11 and 13. |
 | Round 2 project PDF | Updated | `BriefReady-Round-2.pdf` is included in the repository and records the local model, rule fallback, exact Round 1-to-Round 2/3 note, actual test evidence, and limitations. |
 | Human user-testing evidence and real inquiry counts | Separate evidence | Automated tests are documented; report human sessions and real inquiry counts only when actually completed and recorded. |
-| Member-specific contribution claims | Team action | Verify each member's work and link to their actual commits before submission. |
+| Member-specific contribution claims | Documented with qualification | Roles are based on the team's supplied action plan and available evidence. All three members report working on one shared laptop, so Git commit authorship cannot distinguish their individual work. |
 | Team contribution details | Documented | Individual contributions and repository comparison are recorded in `SUBMISSION_NOTES.md`. |
 | Direct Safari and microphone coverage checks | Device action | WebKit and simulated unsupported-voice checks passed. Voice was reported working without a recorded device/browser; direct Safari remains unverified. |
 | Final submission | Team leader action | The team leader must confirm the official form and submit once for the team. |
@@ -110,21 +110,21 @@ These checks are automated, and the mobile viewport is emulated. They do not cou
 
 ### Human evidence
 
-The user reported that the site opened on a phone and that voice input worked. The device/browser, session duration and detailed observations were not recorded. These reports do not establish a complete 10-minute team session.
+The team supplied a 9-page screenshot evidence PDF. Its captions identify three test groups: Member 1 desktop/normal browser (pages 1–3), Member 2 desktop/incognito browser (pages 4–6), and Member 3 phone browser (pages 7–9). The team has clarified that all three members worked together using the same laptop for project work; Git commits therefore appear under the one Git identity configured on that shared machine. Commit author names must not be treated as a complete record of individual contributions.
 
-| Participant | Device/browser | Task tried | Observation | Fix made | Status |
-| --- | --- | --- | --- | --- | --- |
-| Team member 1 | Pending | Pending | Pending | Pending | Not recorded |
-| Team member 2 | Pending | Pending | Pending | Pending | Not recorded |
-| Team member 3 | Pending | Pending | Pending | Pending | Not recorded |
+The screenshots are retained as visual evidence of the recorded application states. The team also reports that the app sections were checked in the shown browser/device contexts and that voice input worked. The PDF does not independently record a per-member task log, session duration, or a separate observation/fix for every page. Safari was not tested.
 
-| Collection | Verified record |
+| Evidence item | What is supported |
 | --- | --- |
-| Real client inquiries collected | Count not provided |
-| External freelance testers | Count not provided |
-| Completed 10-minute team sessions | None documented yet |
+| Member 1 desktop, normal browser | Screenshot evidence, pages 1–3 |
+| Member 2 desktop, incognito browser | Screenshot evidence, pages 4–6 |
+| Member 3 phone browser | Screenshot evidence, pages 7–9 |
+| Team project work | Team reports all three worked on the shared laptop; Git author identity is shared |
+| Voice input | Team/user reports that it worked; device/browser details are not established here |
+| Safari | Not tested |
+| Real client inquiries / external freelance testers | No verified counts supplied; do not claim the Round 1 target counts as achieved |
 
-Each team member should spend about 10 minutes on the live site using a device or browser they do not usually develop with. Include one physical phone or a 375px mobile view. Record the actual task, observation and fix above. If nothing needed fixing, write "No issue observed" only when that reflects the session. Enter actual inquiry and tester counts, including zero if verified. Round 1 targets were 15-20 inquiries and 5-8 freelancers. Do not substitute targets for results.
+The five targeted scenarios supplied for testing are documented in the companion manual QA evidence file. They are test inputs, not proof of completed test runs.
 
 ## Disclosures
 
