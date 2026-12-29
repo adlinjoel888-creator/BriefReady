@@ -53,20 +53,50 @@ The original three-stage pipeline's evidence principle remains: rule-based scan,
 The implementation is integrated in the application workspace. Automated unit coverage was added for role question generation, scope change detection, export privacy and questionnaire-link parsing. Do not claim live deployment or PDF artifact update until the branch CI and PDF regeneration are verified.
 
 
-## Team review before submission
+## Team review and individual contributions
 
-- Team member 1: [name] — reviewed: [yes/no]
-- Team member 2: [name] — reviewed: [yes/no]
-- Team member 3: [name] — reviewed: [yes/no]
-- Actual real inquiries collected: [enter verified count; do not substitute the Round 1 target]
-- Actual external freelance testers: [enter verified count; do not substitute the Round 1 target]
-- Actual team user-testing sessions: [record only sessions that happened]
-- Actual mobile test result at 375px: [record final deployment result]
-- Chrome / Firefox / Safari clipboard test results: [record each separately]
-- Voice test in Chrome and unsupported-browser checks in Firefox/Safari: [record actual results]
-- Primary and backup incognito checks: [record date, device/browser and result]
-- AI/tool disclosure: Codex assisted with implementation, testing and deployment. Add any other tools used by the team and disclose any reused templates or assets accurately.
-- Team contributions: [list each member's specific work and link it to verifiable commits/features; do not infer contributions from GitHub authorship alone]
+### Three-member review status
+
+- Adlin Joel J B (team lead): review status not yet explicitly confirmed in this record.
+- Dhanush Kumar V: review status not yet confirmed.
+- Abhinav Hari K: review status not yet confirmed.
+
+Do not mark any member as having approved the final submission until that member has actually reviewed it and confirmed approval.
+
+### Individual contributions — action-plan comparison with the current repository and live app
+
+The role descriptions below are based on the team's supplied **Summary of Individual Action Plan** screenshot, then compared with the current public repository and the deployed Primary/Backup application. The screenshot describes planned role ownership; it is not, by itself, proof that every listed task was completed. Git commit authorship is used only as supporting evidence and does not capture offline work, pair programming, or work submitted by another teammate.
+
+**1. Adlin Joel J B — Team Leader, Frontend & UI Lead**
+
+- **Action-plan role:** overall project coordination; responsive side-by-side workspace; click-to-highlight quote verification; client-side PII masking toggle and Clear Workspace control; integration of three sample requests; editable outputs.
+- **Repository / app comparison:** the current app contains the side-by-side request and brief workspace, source-quote highlighting, email/phone masking notice and controls, editable brief outputs, sample workflows, and the Round 3 clarification, scope-comparison and export tools. The repo also contains the analysis workflow, tests, deployment setup and submission documentation.
+- **Attribution evidence:** the public Git history shows extensive implementation, integration, testing and documentation commits under Adlin Joel's GitHub account, including the Round 3 tools and their tests. This supports the team-lead and major implementation role.
+- **Accurate contribution statement:** led project coordination and delivered substantial frontend/workspace implementation, feature integration, testing, deployment and submission documentation. The live app confirms the features exist; it does not independently prove who authored each feature.
+
+**2. Dhanush Kumar V — Team Member 1, Full-Stack & Extraction Lead**
+
+- **Action-plan role:** Node.js/Express TypeScript backend; seven-area Zod validation schema; three-stage extraction and quote-verification pipeline; offline/fallback resilience; Vercel/Render deployment.
+- **Repository / app comparison:** the current project architecture is Next.js 14 App Router with a Next.js API route, React and JavaScript/ES modules. Its analysis flow includes deterministic rule scanning, local SmolLM2 classification, exact-source quote verification and a deterministic fallback. The live Primary uses the server-side analysis route; the GitHub Pages Backup uses a browser-only deterministic engine. This is not the separate Express/TypeScript plus Render architecture described in the action-plan screenshot.
+- **Attribution evidence:** the inspected public commit history does not show commits authored under Dhanush Kumar V's name. That does not rule out offline work, pair programming or work committed by another teammate, but the repository alone cannot verify his individual implementation.
+- **Accurate contribution statement:** retain the Full-Stack & Extraction Lead role as the team's stated responsibility, but do not claim that he independently authored the current Next.js backend, Zod schema, extraction pipeline, fallback or deployment until he confirms the specific work he completed. The original Express/TypeScript/Render items should be described as planned architecture, not the architecture currently shipped.
+
+**3. Abhinav Hari K — Team Member 2, Product, Rule Engine & QA Lead**
+
+- **Action-plan role:** vague-word lexicon and question-priority rules; collection/anonymisation of 15–20 real client inquiries; automated quote-verification tests; Round 2 validation with 5–8 freelancers; submission documentation.
+- **Repository / app comparison:** the current app includes vague-language and question-priority logic, quote-verification checks, messy-input tests, and accessible evidence/results UI. The repository's human-testing record explicitly says real client inquiry counts and external freelancer testing counts were not provided; those targets must not be presented as completed results.
+- **Attribution evidence:** the public Git history contains commits under Abhinav Hari's GitHub account for keeping brief edits in the current tab session, recording deployment validation, finishing core evidence intake/accessibility results, and changes to the app, analysis engine, styles and messy-input tests. These commits support a real implementation and QA contribution.
+- **Accurate contribution statement:** contributed to core evidence intake, brief-session persistence, accessibility/results improvements, deployment validation and messy-input testing. Do not claim collection of 15–20 real inquiries or validation with 5–8 freelancers unless the team has records confirming those activities.
+
+### Team-specific evidence still to confirm
+
+- Real client inquiries collected: not verified in the repository; enter the actual count only.
+- External freelance testers: not verified in the repository; enter the actual count only.
+- Completed human team-testing sessions: not documented as completed; the automated browser checks and the supplied screenshot evidence must not be counted as separate human sessions.
+- Mobile 375px: automated emulated viewport checks are documented; this is not a physical-phone test.
+- Chrome / Firefox / WebKit automated checks are documented in the project. A direct physical Safari check remains unverified.
+- Voice input: the user reported it working, but the exact device/browser was not recorded.
+- Tool disclosure: Codex assisted with implementation/testing/deployment; list any other tools actually used by the team and disclose reused templates/assets accurately.
 
 ## Round 3 manual QA evidence (2026-12-29)
 
