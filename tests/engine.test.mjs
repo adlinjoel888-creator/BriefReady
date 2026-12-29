@@ -73,3 +73,24 @@ test('vague-word explanations do not become duplicate client questions',()=>{
   assert.ok(r.unclear.some(x=>x.quote.toLowerCase()==='soon'));
   assert.ok(r.questions.every(q=>!/what does “(?:fast|soon)” mean/i.test(q)));
 });
+
+test('Indian lakh shorthand is preserved as one approximate budget quote and not marked wholly missing',()=>{
+  const r=fallback('Budget is roughly ₹1.2L. We need the store before Diwali.');
+  assert.ok(r.unclear.some(x=>x.quote==='roughly ₹1.2L'));
+  assert.ok(!r.missing.some(x=>x.label==='Budget'));
+  assert.ok(r.questions.some(q=>/deadline/i.test(q)));
+});
+test('e-commerce product count and integrations satisfy the feature decision',()=>{
+  const r=fallback('Build a custom e-commerce store with around 25 products, Razorpay checkout and Shiprocket integration.');
+  assert.ok(!r.missing.some(x=>x.label==='Features'));
+});
+test('designer-owned content assets are recognized as assigned',()=>{
+  const r=fallback('Our freelance designer Sneha is finalizing the brand colors and packaging photos.');
+  assert.ok(!r.missing.some(x=>x.label==='Content ownership'));
+});
+test('vague-word explanations do not become duplicate client questions',()=>{
+  const r=fallback('Build a website fast and launch it soon.');
+  assert.ok(r.unclear.some(x=>x.quote.toLowerCase()==='fast'));
+  assert.ok(r.unclear.some(x=>x.quote.toLowerCase()==='soon'));
+  assert.ok(r.questions.every(q=>!/what does “(?:fast|soon)” mean/i.test(q)));
+});
