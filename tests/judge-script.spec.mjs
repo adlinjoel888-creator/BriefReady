@@ -109,7 +109,10 @@ test('Round 3 judge path covers stakeholder responses, scope comparison and clie
   await expect.poll(() => page.evaluate(() => window.__briefReadyCopied)).toContain('#brq=');
   const shareUrl = await page.evaluate(() => window.__briefReadyCopied);
   await page.goto(shareUrl);
-  await expect(page.getByRole('heading', { name: /questionnaire/i })).toBeVisible();
+  // The generated share URL differs only by its fragment; force a fresh document load
+  // to model the stakeholder opening the link in a separate tab/browser session.
+  await page.reload();
+  await expect(page.locator('.r3-respondent')).toBeVisible();
   await page.locator('.r3-respondent textarea').first().fill('The client approves the proposed direction.');
   await page.getByRole('button', { name: /Prepare response link/i }).click();
   await expect.poll(() => page.evaluate(() => window.__briefReadyCopied)).toContain('#branswers=');
