@@ -24,9 +24,15 @@ On Windows, Firefox is omitted by default because its Playwright profile may fai
 
 To run workspace checks against a deployment, set `BRIEFREADY_TEST_URL` to its base URL. Workspace tests mock analysis responses to isolate interface behavior; the Section 11 deployment checks below exercise the real primary API and browser-only backup.
 
-## Round 2 and Round 3
+## Section 15(6): Three improvements
 
-The Round 2 implementation delivers the three improvements listed in Round 1. The Round 3 roadmap is: (1) a multi-stakeholder clarification wizard with role-specific questions, shareable questionnaires, tracked answers, and brief updates from confirmed responses; (2) scope comparison that highlights additions/removals, flags contradictions and new ambiguity, and keeps history; and (3) formal, summary, or detailed exports with next steps, client approval checks, and a control for internal notes. These are planned later-round features, not part of this release.
+The three improvements named in Round 1 are delivered in Round 2. The next three improvements planned for Round 3 are:
+
+1. **Multi-Stakeholder Clarification Wizard:** role-specific questions, shareable questionnaires, tracked answers, and brief updates from confirmed responses.
+2. **Scope Comparison & Change Detection:** compare request versions, highlight additions and removals, flag contradictions and new ambiguity, and keep change history.
+3. **Client-Ready Brief Export:** formal, summary, or detailed exports with next steps, client approval checks, and control over internal notes.
+
+These are planned Round 3 features, not part of this release.
 
 ## Privacy and model
 
@@ -70,7 +76,7 @@ On 2026-12-28, GitHub Actions run #11 on commit `c0abc4c` passed the Round 2 tes
 
 `npm run test:judge` runs the repeatable browser path in `tests/judge-script.spec.mjs`. It opens a fresh Playwright browser context, verifies the prefilled workflow, analysis, source highlight, evidence badge, user-added-line handling, copy and session persistence, Roadmap, Reality Check with a synthetic email, 375px overflow, and visible unsupported-voice behavior. The configured browser projects cover Chromium, Firefox, WebKit and a 375px viewport. These checks do not establish physical Safari or microphone support. The deployment API cases can be run with `npm run check:deployment -- https://briefready-one-nu.vercel.app`.
 
-The earlier core judge path passed against both live Primary and Backup in a fresh automation context on 2026-12-29. This commit extends the judge test to cover the in-app Sections 11–14 verification panel; that expanded path passed locally in Chromium and is rerun against both deployments after publication. It uses synthetic requests. This is deployment smoke testing, not a human team session or a claim that every browser's private-browsing mode was manually checked.
+The expanded judge path passed in a fresh Chromium context against both live Primary and Backup after publication on 2026-12-29. It covers the in-app Sections 11–14 verification panel and uses synthetic requests. This is deployment smoke testing, not a human team session or a claim that every browser's private-browsing mode was manually checked.
 
 ## Section 14: Submission checklist
 
@@ -78,7 +84,7 @@ The earlier core judge path passed against both live Primary and Backup in a fre
 | --- | --- | --- |
 | Primary, backup and public repository links | Complete | Listed above. |
 | Core workflow, no login wall, public README and licence | Complete | Live app and public repo checked. |
-| Sections 11–13 test evidence and judge path | Automated code checks passed; final deployment rerun follows publication | Deployment acceptance script and Playwright judge script are in the repo; see Sections 11 and 13. |
+| Sections 11–13 test evidence and judge path | Automated checks and expanded Chromium deployment rerun passed on Primary and Backup | Deployment acceptance script and Playwright judge script are in the repo; see Sections 11 and 13. |
 | Round 2 project PDF | Updated | `BriefReady-Round-2.pdf` is included in the repository and records the local model, rule fallback, exact Round 1-to-Round 2/3 note, actual test evidence, and limitations. |
 | Team user-testing table and real inquiry counts | Team action | Record only sessions and inquiries that actually happened; current status is pending. |
 | Member-specific contribution claims | Team action | Verify each member's work and link to their actual commits before submission. |

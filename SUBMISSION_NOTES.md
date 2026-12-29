@@ -44,7 +44,7 @@ The Round 1 plan proposed a React + Vite frontend with a separate Node/Express b
 
 The original three-stage pipeline's evidence principle remains: rule-based scan, structured candidate classification, then quote verification against the original request. The three improvements named in Round 1 are delivered in Round 2. The Round 3 commitments below are the next tier of value.
 
-## 6. Three major improvements for Round 3
+## Section 15(6): Three improvements
 
 1. **Multi-Stakeholder Clarification Wizard** — role-specific questions for parties implied by the request (client, designer, developer and content owner), with a shareable questionnaire that tracks answers and updates the brief.
 2. **Scope Comparison & Change Detection** — compare a revised request with the original, highlight changes, identify new ambiguities or contradictions, and flag scope creep.
@@ -71,5 +71,5 @@ These are planned functional additions, not cosmetic changes. They are roadmap c
 
 - Section 11: six synthetic deployment cases passed on Primary. TC1–TC4 and the synthetic email also passed in the Backup UI; all source quotes were verified. Empty, whitespace-only and over-10,000-character requests were rejected by Primary.
 - Section 12: priorities and evidence record are in the README and in the app's Roadmap verification panel. Team sessions remain in progress; six submission blocks are drafted and need team review.
-- Section 13: `tests/judge-script.spec.mjs` passed locally and against Primary and Backup in Chromium. CI runs the configured Chromium, Firefox, WebKit and 375px project matrix after this commit.
-- Section 14: `BriefReady-Round-2.pdf` is updated and included in the repo. Team observations, counts, contributions, three-member review, physical Safari and microphone checks remain unverified team/device actions.
+- Section 13: `tests/judge-script.spec.mjs` passed locally and against the published Primary and Backup in Chromium after the verification panel was deployed. GitHub Actions runs the repository's unit/build/browser checks; inspect the latest run before citing its status.
+- Section 14: `BriefReady-Round-2.pdf` is updated and included in the repo. The public links and automated deployment checks are verified. Team observations, counts, contributions, three-member review, physical Safari and microphone checks remain unverified team/device actions.
