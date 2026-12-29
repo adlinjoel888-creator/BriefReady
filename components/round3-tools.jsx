@@ -110,7 +110,7 @@ export function Round3Tools({ source, result, brief, checks, questions, missingE
   }
 
   function compareRevision() {
-    const base = compareAgainst === 'previous' && history.length ? history[history.length - 1].text : source;
+    const base = compareAgainst === 'previous' && baseline ? baseline : source;
     const next = safeText(revision);
     if (!next) { flash('Enter a revised request before comparing.'); return; }
     if (next.length > 10000) { flash('The revised request exceeds the 10,000-character limit.'); return; }
@@ -121,6 +121,7 @@ export function Round3Tools({ source, result, brief, checks, questions, missingE
   }
 
   function useRevisionAsInput() {
+    if (!comparison) { flash('Compare the revision before saving it as the new baseline.'); return; }
     setBaseline(revision);
     setCompareAgainst('previous');
     flash('This version is saved as the latest comparison baseline. The original source remains unchanged.');
