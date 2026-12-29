@@ -51,10 +51,14 @@ test('60-second judge script works in an isolated browser session',async({page,c
 
   // 7. Risk summary and all three Round 3 roadmap commitments are visible.
   await expect(page.getByText('RISK REDUCTION SUMMARY')).toBeVisible();
-  await page.getByRole('tab',{name:'Roadmap'}).click();
-  await expect(page.getByRole('heading',{name:'Section 15(6): Three improvements'})).toBeVisible();
+  await page.getByRole('button',{name:'Round 3 roadmap'}).click();
+  const roadmap=page.getByRole('dialog',{name:'Round 3 roadmap'});
+  await expect(roadmap).toBeVisible();
   for(const feature of ['Multi-Stakeholder Clarification Wizard','Scope Comparison & Change Detection','Client-Ready Brief Export'])
     await expect(page.getByRole('heading',{name:feature})).toBeVisible();
+  await expect(roadmap.getByText('Round 2 verification record')).toHaveCount(0);
+  await roadmap.getByRole('button',{name:'Close'}).click();
+  await page.getByText('Project verification · Sections 11–14').click();
   await expect(page.getByRole('heading',{name:'Round 2 verification record'})).toBeVisible();
   await expect(page.getByText('TC1 Vague')).toBeVisible();
   await expect(page.getByText('Section 12 build priorities')).toBeVisible();
@@ -87,8 +91,9 @@ test('60-second judge script works in an isolated browser session',async({page,c
 
   // 9. The phone-width layout keeps the input and primary action usable.
   await page.setViewportSize({width:375,height:812});
-  await page.getByRole('tab',{name:'Roadmap'}).click();
-  await expect(page.getByRole('heading',{name:'Round 2 verification record'})).toBeVisible();
+  await page.getByRole('button',{name:'Round 3 roadmap'}).click();
+  await expect(page.getByRole('dialog',{name:'Round 3 roadmap'})).toBeVisible();
+  await page.getByRole('dialog',{name:'Round 3 roadmap'}).getByRole('button',{name:'Close'}).click();
   await expect(request).toBeVisible();
   await expect(page.getByRole('button',{name:/Analyse Request/})).toBeVisible();
   const dimensions=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
