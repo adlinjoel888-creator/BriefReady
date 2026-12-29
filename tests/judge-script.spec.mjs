@@ -93,10 +93,18 @@ test('60-second judge script works in an isolated browser session',async({page,c
 test('Round 3 judge path covers stakeholder responses, scope comparison and client export', async ({ page }) => {
   await page.addInitScript(() => {
     window.__briefReadyCopied = '';
-    const original = navigator.clipboard?.writeText?.bind(navigator.clipboard);
-    if (original) navigator.clipboard.writeText = async value => {
-      window.__briefReadyCopied = value;
-      try { await original(value); } catch {}
+    // Use a deterministic clipboard stub in Chromium, Firefox and WebKit.
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async value => { window.__briefReadyCopied = value; } }
+    });
+    const originalExecCommand = document.execCommand?.bind(document);
+    document.execCommand = command => {
+      if (command === 'copy') {
+        window.__briefReadyCopied = document.activeElement?.value || window.__briefReadyCopied;
+        return true;
+      }
+      return originalExecCommand ? originalExecCommand(command) : false;
     };
   });
   await installDeterministicAPI(page);
@@ -124,7 +132,7 @@ test('Round 3 judge path covers stakeholder responses, scope comparison and clie
   await expect(page.getByText('Needs review').first()).toBeVisible();
   await page.locator('.r3-answer').first().getByRole('checkbox', { name: 'Accept' }).check();
   await page.getByRole('button', { name: /Add accepted answers to brief/i }).click();
-  await expect(page.getByRole('status')).toContainText(/1 reviewed answer\(s\) added to the brief/i);
+  await expect(page.locator('.toast')).toContainText(/1 reviewed answer\(s\) added to the brief/i);
   await expect(page.locator('input[aria-label^="Brief line"]').last()).toHaveValue(/stakeholder-confirmed; human reviewed/);
 
   // Scope comparison: detect a new requirement and page-count conflict.
