@@ -72,7 +72,7 @@ title('Implementation and scope');
 heading('Three-stage evidence pipeline');
 para('1. Deterministic rules scan vague terms and identify candidate requirements. 2. The server uses the open-weight SmolLM2-135M-Instruct model for structured classification when available, while rules generate missing decisions and questions. 3. Quote verification removes Confirmed or Unclear items whose quoted words do not appear exactly in the original request. A deterministic rule-based fallback remains available if local model processing fails.');
 heading('Completed capabilities');
-para('The Round 2 app includes an editable brief, deliverables checklist and prioritized questions; source quote highlighting; evidence coverage that excludes user-added lines; Reality Check cleanup; email and phone masking before model processing; browser-dependent voice input with a visible unsupported message; assistant explanations and coaching; and an in-app Round 3 roadmap.');
+para('The Round 2 app includes an editable brief, deliverables checklist and prioritized questions; source quote highlighting; evidence coverage that excludes user-added lines; Reality Check cleanup; email and phone masking before model processing; browser-dependent voice input with a visible unsupported message; assistant explanations and coaching; and documented Round 3 commitments in the repository.');
 heading('Technology and model disclosure');
 para('BriefReady uses Next.js 14 App Router, React, Tailwind CSS and shadcn-style UI components. A Next.js API route runs the model server-side. The submitted checks used the free local SmolLM2 model and deterministic rule-based fallback instead of paid GPT or Gemini. The Primary deployment defaults to local processing. The optional Gemini integration is disabled in the current live configuration; it is never used by the Backup, which runs deterministic analysis in the browser. No AI API key is required for the local or Backup workflows.');
 para('Email addresses and phone numbers are masked before local model processing when masking is enabled. Other personal information may remain. The app does not store requests in a database; browser draft state uses sessionStorage. Hosting and model runtime limits depend on the deployment platform.');
@@ -95,8 +95,8 @@ row('Synthetic bullet request', '4 / 1 / 7', 'Confirmed / Unclear / Missing; quo
 row('Synthetic email request', '2 / 0 / 6', 'Confirmed / Unclear / Missing; quote evidence passed.');
 para('The email examples are synthetic. No private client email or real inquiry was used. The email-signature case passed Reality Check and the Primary showed its email-masking notice when the uncleaned request was analysed. On the Backup, request text remains in the browser and is not sent to a server.');
 heading('Section 12 reliability and deployment record');
-para('The Node suite passed 66 tests on 2026-12-29, covering quote verification, cleanup, masking, validation, model failures, retry/fallback, assistant guidance and input edge cases. The new judge-flow test passed in local Chromium and against both live URLs. It covers prefilled use, source highlights, evidence, editing, copy, Roadmap, Reality Check, 375px fit and visible unsupported-voice behavior.');
-para('The Primary and Backup opened in isolated browser automation contexts without sign-in. Browser automation does not prove an actual Safari-device or microphone run. The requested human team sessions remain in progress and are not represented as completed.');
+para('The Node suite passed 76 tests on 2026-12-29, covering quote verification, cleanup, masking, validation, model failures, retry/fallback, assistant guidance and input edge cases. The new judge-flow test passed in local Chromium and against both live URLs. It covers prefilled use, source highlights, evidence, editing, copy, risk summary, Reality Check, 375px fit and visible unsupported-voice behavior.');
+para('The Primary and Backup opened in isolated browser automation contexts without sign-in. Browser automation does not prove an actual Safari-device or microphone run. No completed human team sessions have been documented.');
 
 doc.addPage();
 pageHeader(4, 'Submission readiness');
@@ -104,7 +104,7 @@ title('Judge flow and submission checklist');
 heading('Section 13: 60-second judge script');
 row('1-2. Open and analyse', 'Automated pass', 'Fresh browser context; prefilled example, no login wall and Analyse Request control.');
 row('3-6. Evidence, edit and copy', 'Automated pass', 'Quote highlights source; evidence stays at 100% after an added line; copy works; the user edit remains after changing workspace tabs.');
-row('7. Risk summary and roadmap', 'Automated pass', 'Risk summary and all three named Round 3 commitments are visible.');
+row('7. Risk summary', 'Automated pass', 'The risk summary remains visible in the client workspace. Round 3 commitments are documented in the README.');
 row('8. Reality Check and privacy', 'Automated pass', 'Synthetic signature cleanup and source retention checked. Primary displays a masking notice; Backup makes no analysis API request.');
 row('9. Mobile viewport', 'Automated pass', 'The judge test checks 375px width and no horizontal overflow.');
 row('10. Browser voice/copy behavior', 'Automated pass with scope', 'Unsupported voice messaging and clipboard action are checked; direct Safari and real microphone checks remain device tasks.');
@@ -118,6 +118,22 @@ row('Direct Safari and microphone checks', 'Device action', 'WebKit automation a
 row('Final form submission', 'Team leader action', 'The team leader must use the official submission form and submit once for the team.');
 heading('Disclosure');
 para('Codex assisted with implementation, testing and deployment. Team members must record their own actual contributions. The application source is MIT licensed. SmolLM2-135M-Instruct is distributed under Apache 2.0; see the repository model licence.');
+
+doc.addPage();
+pageHeader(5, 'Section 10 evidence');
+title('User testing evidence');
+heading('Automated live checks');
+para('On 2026-12-29, Chromium automation passed on Primary and Backup at desktop and 375px emulated mobile widths. A synthetic request was analysed, the source quote was highlighted, an added line was labelled, the brief was copied and pasted, and the layout fit the viewport. These are automated checks, not human sessions.');
+heading('User-reported observations');
+para('The user reported that the site opened on a phone and voice input worked. Device, browser, session duration and detailed observations were not recorded. These reports do not establish a completed 10-minute session.');
+heading('Team sessions');
+row('Member 1', 'Not recorded', 'Device, task, observation and fix pending.');
+row('Member 2', 'Not recorded', 'Device, task, observation and fix pending.');
+row('Member 3', 'Not recorded', 'Device, task, observation and fix pending.');
+heading('Inquiry and tester counts');
+para('Real client inquiries collected: count not provided. External freelance testers: count not provided. Enter actual counts, including zero if verified. The Round 1 targets were 15-20 inquiries and 5-8 freelancers.');
+heading('Next steps for the team');
+para('Each member should test the live app for about 10 minutes on a device or browser they do not usually develop with. Include a phone or 375px view. Record the task, observation and fix in the README. Do not invent feedback.');
 
 doc.end();
 doc.on('end', () => console.log('Wrote ' + output));

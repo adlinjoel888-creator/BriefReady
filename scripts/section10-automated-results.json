@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-29T13:52:46.839Z",
+  "method": "Automated Chromium, synthetic request, real deployments. Mobile is viewport emulation.",
+  "results": [
+    {
+      "site": "Primary",
+      "viewport": "desktop",
+      "status": "passed",
+      "checks": [
+        "analyse",
+        "source highlight",
+        "edit and evidence label",
+        "clipboard paste",
+        "layout fit"
+      ]
+    },
+    {
+      "site": "Primary",
+      "viewport": "mobile emulation",
+      "status": "passed",
+      "checks": [
+        "analyse",
+        "source highlight",
+        "edit and evidence label",
+        "clipboard paste",
+        "layout fit"
+      ]
+    },
+    {
+      "site": "Backup",
+      "viewport": "desktop",
+      "status": "passed",
+      "checks": [
+        "analyse",
+        "source highlight",
+        "edit and evidence label",
+        "clipboard paste",
+        "layout fit"
+      ]
+    },
+    {
+      "site": "Backup",
+      "viewport": "mobile emulation",
+      "status": "passed",
+      "checks": [
+        "analyse",
+        "source highlight",
+        "edit and evidence label",
+        "clipboard paste",
+        "layout fit"
+      ]
+    }
+  ]
+}
